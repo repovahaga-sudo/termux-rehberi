@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termux Rehberi | Nono</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --primary-color: #00ffcc;
+            --text-color: #e0e0e0;
+            --code-bg: #2d2d2d;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: var(--surface-color);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .card {
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--primary-color);
+        }
+        h2 {
+            margin-top: 0;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+        }
+        .code-container {
+            position: relative;
+            background-color: var(--code-bg);
+            padding: 15px;
+            padding-right: 85px; /* Buton için sağ boşluk */
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            margin-top: 10px;
+            color: #a9b7c6;
+            font-size: 14px;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+        .copy-btn:active {
+            background-color: #00cca3;
+            transform: translateY(-50%) scale(0.95);
+        }
+        .code-text {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📱 Termux Rehberi</h1>
+        <p>Nono'nun kişisel komut arşivi</p>
+    </header>
+
+    <input type="text" id="searchInput" class="search-box" placeholder="Ara (örn: python, hack, nmap, ssh)..." onkeyup="filterCards()">
+
+    <div id="cardContainer">
+        
+        <!-- TEMEL KURULUMLAR -->
+        <h3 style="color: #888; margin-top: 30px; margin-bottom: 10px;">📦 Temel Kurulumlar</h3>
+        
+        <div class="card">
+            <h2>🐍 Python</h2>
+            <p>Python 3 ve pip paket yöneticisi:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg update -y && pkg upgrade -y && pkg install python -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🟢 Node.js</h2>
+            <p>JavaScript projeleri ve web geliştirme (LTS sürümü):</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install nodejs-lts -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🐙 Git</h2>
+            <p>GitHub depolarını klonlamak için sürüm kontrol sistemi:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install git -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🌐 Flask (Python)</h2>
+            <p>Python ile web sunucusu ve API yazmak için:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pip install flask</div>
+            </div>
+        </div>
+
+        <!-- AĞ VE GÜVENLİK -->
+        <h3 style="color: #888; margin-top: 30px; margin-bottom: 10px;">🛡️ Ağ ve Güvenlik</h3>
+
+        <div class="card">
+            <h2>🔐 OpenSSH</h2>
+            <p>Uzak sunuculara bağlanmak ve cihazına SSH ile erişmek için:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install openssh -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📡 Nmap</h2>
+            <p>Ağ taraması ve açık port analizi için güvenlik aracı:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install nmap -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🕸️ Hydra</h2>
+            <p>Ağ protokollerinde brute-force testleri için (Sızma testi):</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install hydra -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📶 Aircrack-ng</h2>
+            <p>Wi-Fi ağ güvenliği testi ve analizi (Root gerekir):</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install aircrack-ng -y</div>
+            </div>
+        </div>
+
+        <!-- ARAÇLAR VE SİSTEM -->
+        <h3 style="color: #888; margin-top: 30px; margin-bottom: 10px;">🛠️ Araçlar ve Sistem</h3>
+
+        <div class="card">
+            <h2>🤖 Metasploit</h2>
+            <p>Zafiyet sömürü (exploit) çatısı (Metasploit Framework):</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install unstable-repo -y && pkg install metasploit -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>☁️ Cloudflared</h2>
+            <p>Yerel sunucunu (localhost) internete açmak için tünel aracı:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install cloudflared -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Exiftool</h2>
+            <p>Fotoğraf ve dosyaların metadata (gizli bilgi) analizi:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install exiftool -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎬 FFmpeg</h2>
+            <p>Video ve ses formatlarını dönüştürme, kesme, birleştirme:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install ffmpeg -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📂 Depolama Erişimi</h2>
+            <p>Termux'un telefonun dahili hafızasına (Download, DCIM) erişmesi için:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">termux-setup-storage</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function filterCards() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            
+            for (let i = 0; i < cards.length; i++) {
+                let cardText = cards[i].innerText.toLowerCase();
+                if (cardText.includes(input)) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        function copyCode(btn) {
+            let codeText = btn.nextElementSibling.innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                let originalText = btn.innerText;
+                btn.innerText = "Kopyalandı!";
+                btn.style.backgroundColor = "#00ff00";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.backgroundColor = "var(--primary-color)";
+                }, 2000);
+            }).catch(err => {
+                alert("Kopyalama başarısız, kodu manuel seçin.");
+            });
+        }
+    </script>
+
+</body>
+</html>
