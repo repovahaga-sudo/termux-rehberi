@@ -152,7 +152,6 @@
         }
         .copy-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
         
-        /* Kopyalandı Buton Efekti */
         .copy-btn.copied {
             background-color: #238636 !important;
             color: white !important;
@@ -186,12 +185,17 @@
     <!-- Okuma Çubuğu -->
     <div id="progress-bar"></div>
 
+    <!-- EKSİKSİZ SOL MENÜ -->
     <div id="mySidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
         <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
         <a href="#temel-linux" onclick="closeNav()">🐧 Temel Linux Komutları</a>
         <a href="#python" onclick="closeNav()">🐍 Python Rehberi</a>
+        <a href="#programlama" onclick="closeNav()">💻 Programlama Dilleri</a>
         <a href="#ag" onclick="closeNav()">🛡️ Ağ ve Sızma Testi</a>
+        <a href="#sifre" onclick="closeNav()">🔑 Şifre ve Hash Araçları</a>
+        <a href="#tuneller" onclick="closeNav()">☁️ Tüneller ve Yayınlama</a>
+        <a href="#kutuphaneler" onclick="closeNav()">📦 Python Kütüphaneleri</a>
         <a href="#medya" onclick="closeNav()">🎬 Medya ve Dosya Araçları</a>
         <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
     </div>
@@ -206,6 +210,7 @@
 
     <input type="text" id="searchInput" class="search-box" placeholder="Aradığın komutu yaz (örn: nmap, git, python)..." onkeyup="filterCards()">
 
+    <!-- HIZLI FİLTRE BUTONLARI -->
     <div class="filter-buttons" id="filterContainer">
         <button class="filter-btn active" onclick="filterByCategory('all', this)">Tümü</button>
         <button class="filter-btn" onclick="filterByCategory('kurulum', this)">Kurulum</button>
@@ -215,6 +220,7 @@
 
     <div id="cardContainer">
         
+        <!-- KURULUM -->
         <h3 class="category-title" id="kurulum">📥 Termux Kurulumu</h3>
         <div class="card" data-category="kurulum">
             <h2>📱 Termux Nereden İndirilir?</h2>
@@ -232,6 +238,22 @@ pkg update -y && pkg upgrade -y</code></pre>
             </div>
         </div>
 
+        <!-- TEMEL LINUX -->
+        <h3 class="category-title" id="temel-linux">🐧 Temel Linux Komutları</h3>
+        <div class="card" data-category="kurulum">
+            <h2>📂 Dosya İşlemleri</h2>
+            <p>Klasör ve dosya yönetimi:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">ls -la        # Listele
+cd /klasor    # Dizine gir
+mkdir yeni    # Klasör oluştur
+rm -rf klasor # Sil</code></pre>
+            </div>
+        </div>
+
+        <!-- PYTHON -->
         <h3 class="category-title" id="python">🐍 Python Rehberi</h3>
         <div class="card" data-category="python">
             <h2>🐍 Kurulum ve Çalıştırma</h2>
@@ -240,10 +262,33 @@ pkg update -y && pkg upgrade -y</code></pre>
                 <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <pre><code class="language-bash">pkg install python -y
-nano test.py</code></pre>
+nano test.py   # Kod yaz
+python test.py # Çalıştır</code></pre>
             </div>
         </div>
 
+        <!-- PROGRAMLAMA -->
+        <h3 class="category-title" id="programlama">💻 Programlama Dilleri</h3>
+        <div class="card" data-category="programlama">
+            <h2>🟢 Node.js (LTS)</h2>
+            <p>JavaScript çalışma ortamı:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install nodejs-lts -y</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="programlama">
+            <h2>☕ OpenJDK 17</h2>
+            <p>Java uygulamaları için:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install openjdk-17 -y</code></pre>
+            </div>
+        </div>
+
+        <!-- AĞ VE SIZMA -->
         <h3 class="category-title" id="ag">🛡️ Ağ ve Sızma Testi</h3>
         <div class="card" data-category="ag">
             <h2>📡 Nmap (Port Tarama)</h2>
@@ -255,7 +300,65 @@ nano test.py</code></pre>
 nmap -sV 192.168.1.1</code></pre>
             </div>
         </div>
+        <div class="card" data-category="ag">
+            <h2>🕸️ Hydra (Brute-force)</h2>
+            <p>Zayıf şifreleri test etmek için:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install hydra -y
+hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
+            </div>
+        </div>
 
+        <!-- ŞİFRE VE HASH -->
+        <h3 class="category-title" id="sifre">🔑 Şifre ve Hash Araçları</h3>
+        <div class="card" data-category="sifre">
+            <h2>🔓 John The Ripper</h2>
+            <p>Şifre hash'lerini kırma aracı:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install john -y
+john --wordlist=sifreler.txt hash.txt</code></pre>
+            </div>
+        </div>
+
+        <!-- TÜNELLER -->
+        <h3 class="category-title" id="tuneller">☁️ Tüneller ve Yayınlama</h3>
+        <div class="card" data-category="tuneller">
+            <h2>☁️ Cloudflared</h2>
+            <p>Localhost'u internete aç:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install cloudflared -y
+cloudflared tunnel --url http://localhost:8080</code></pre>
+            </div>
+        </div>
+
+        <!-- KÜTÜPHANELER -->
+        <h3 class="category-title" id="kutuphaneler">📦 Python Kütüphaneleri</h3>
+        <div class="card" data-category="kutuphaneler">
+            <h2>🌐 Requests</h2>
+            <p>Web istekleri:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pip install requests</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="kutuphaneler">
+            <h2>📊 Pandas</h2>
+            <p>Veri analizi:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pip install pandas</code></pre>
+            </div>
+        </div>
+
+        <!-- MEDYA -->
         <h3 class="category-title" id="medya">🎬 Medya ve Dosya Araçları</h3>
         <div class="card" data-category="medya">
             <h2>🎬 FFmpeg</h2>
@@ -268,11 +371,12 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
             </div>
         </div>
 
+        <!-- HAKKIMDA -->
         <h3 class="category-title" id="hakkimda">👤 Hakkımda</h3>
         <div class="card" style="border-left-color: #ff4500;">
             <h2>Nono</h2>
-            <p>Mobil cihazlar üzerinden yazılım geliştirmeyi seviyorum.</p>
-            <p>İletişim: <a href="mailto:repovahaga@gmail.com" style="color: var(--primary-color);">repovahaga@gmail.com</a></p>
+            <p>Merhaba! Ben Nono. Mobil cihazlar üzerinden yazılım geliştirmeyi, siber güvenlik araçlarını ve Termux'u keşfetmeyi seviyorum.</p>
+            <p>Bana ulaşmak için: <a href="mailto:repovahaga@gmail.com" style="color: var(--primary-color);">repovahaga@gmail.com</a></p>
             <div class="social-links">
                 <a href="https://github.com/repovahaga-sudo" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="mailto:repovahaga@gmail.com"><i class="fas fa-envelope"></i></a>
@@ -321,16 +425,13 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
             filterCards();
         }
 
-        // Kopyalama ve Buton Efekti
         function copyCode(btn) {
             let codeText = btn.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
-                // Toast Göster
                 let toast = document.getElementById("toast");
                 toast.className = "show";
                 setTimeout(() => { toast.className = ""; }, 2000);
 
-                // Buton Rengini Değiştir
                 btn.classList.add("copied");
                 let originalText = btn.innerText;
                 btn.innerText = "Kopyalandı!";
@@ -354,7 +455,6 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
             }
         }
 
-        // Okuma Çubuğu ve Yukarı Çık Butonu
         window.onscroll = function() {
             let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -387,4 +487,4 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
         };
     </script>
 </body>
-    </html>
+            </html>
