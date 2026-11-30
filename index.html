@@ -142,7 +142,6 @@
             font-family: 'Courier New', Courier, monospace; font-size: 14px; width: 100%; outline: none;
         }
 
-        /* ARAMA KUTUSU GERİ GELDİ */
         .search-box {
             width: 100%; padding: 15px; margin-bottom: 15px; background-color: var(--surface-color);
             border: 2px solid var(--border-color); border-radius: 8px; color: var(--text-color);
@@ -242,6 +241,61 @@
         .social-links { display: flex; gap: 15px; margin-top: 15px; font-size: 24px; }
         .social-links a { color: var(--text-color); transition: 0.3s; }
         .social-links a:hover { color: var(--primary-color); transform: scale(1.2); }
+
+        /* YENİ: Ziyaretçi Defteri Stilleri */
+        .comment-section {
+            margin-top: 40px;
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .comment-section h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .comment-input, .comment-textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .comment-textarea { resize: vertical; height: 80px; }
+        .comment-submit-btn {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        .comment-submit-btn:hover { opacity: 0.8; }
+        
+        .comment-list { margin-top: 20px; }
+        .single-comment {
+            background-color: var(--bg-color);
+            border-left: 3px solid var(--primary-color);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            position: relative;
+        }
+        .single-comment strong { color: var(--heading-color); font-size: 14px; }
+        .single-comment small { color: #888; font-size: 11px; margin-left: 10px; }
+        .single-comment p { margin: 5px 0 0 0; font-size: 14px; }
+        .delete-comment {
+            position: absolute; top: 10px; right: 10px;
+            background: transparent; border: none; color: #ff5f56; cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -261,6 +315,7 @@
         <a href="#medya" onclick="closeNav()">🎬 Medya ve Dosya Araçları</a>
         <a href="#web" onclick="closeNav()">🌍 Web Geliştirme</a>
         <a href="#java" onclick="closeNav()">☕ Java & Android</a>
+        <a href="#ziyaretci" onclick="closeNav()">📝 Ziyaretçi Defteri</a>
         <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
     </div>
 
@@ -273,7 +328,6 @@
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
 
-    <!-- Canlı Çalışan Terminal -->
     <div class="live-terminal">
         <div class="live-terminal-header">
             <div class="dot red"></div>
@@ -291,12 +345,10 @@
         </div>
     </div>
     
-    <!-- ARAMA KUTUSU GERİ GELDİ -->
     <input type="text" id="searchInput" class="search-box" placeholder="Aradığın komutu yaz (örn: python, web)..." onkeyup="filterCards()">
 
     <button class="random-btn" onclick="randomCommand()"><i class="fas fa-dice"></i> Rastgele Komut Getir</button>
 
-    <!-- FİLTRE BUTONLARI -->
     <div class="filter-buttons" id="filterContainer">
         <button class="filter-btn active" onclick="filterByCategory('all', this)"><i class="fas fa-list"></i> Tümü</button>
         <button class="filter-btn" onclick="filterByCategory('kurulum', this)"><i class="fas fa-download"></i> Kurulum</button>
@@ -558,6 +610,19 @@ apktool d uygulama.apk</code></pre>
             </div>
         </div>
 
+        <!-- YENİ: ZİYARETÇİ DEFTERİ -->
+        <h3 class="category-title" id="ziyaretci">📝 Ziyaretçi Defteri</h3>
+        <div class="comment-section">
+            <h3>Görüşlerinizi Bırakın</h3>
+            <input type="text" id="commentName" class="comment-input" placeholder="Adınız (örn: Nono)">
+            <textarea id="commentText" class="comment-textarea" placeholder="Mesajınız..."></textarea>
+            <button class="comment-submit-btn" onclick="addComment()">Gönder</button>
+            
+            <div class="comment-list" id="commentList">
+                <!-- Yorumlar buraya gelecek -->
+            </div>
+        </div>
+
         <h3 class="category-title" id="hakkimda">👤 Hakkımda</h3>
         <div class="card" style="border-left-color: #ff4500;">
             <h2>Nono</h2>
@@ -786,6 +851,59 @@ apktool d uygulama.apk</code></pre>
             }
         }
 
+        // YENİ: Ziyaretçi Defteri Fonksiyonları
+        function addComment() {
+            let name = document.getElementById('commentName').value.trim();
+            let text = document.getElementById('commentText').value.trim();
+            
+            if(name === '' || text === '') {
+                showToast("Lütfen adınızı ve mesajınızı yazın!", true);
+                return;
+            }
+
+            let comments = JSON.parse(localStorage.getItem('site_comments') || '[]');
+            let newComment = {
+                id: Date.now(),
+                name: name,
+                text: text,
+                date: new Date().toLocaleString('tr-TR')
+            };
+            comments.push(newComment);
+            localStorage.setItem('site_comments', JSON.stringify(comments));
+
+            document.getElementById('commentName').value = '';
+            document.getElementById('commentText').value = '';
+            
+            renderComments();
+            showToast("Yorumunuz eklendi!");
+        }
+
+        function deleteComment(id) {
+            let comments = JSON.parse(localStorage.getItem('site_comments') || '[]');
+            comments = comments.filter(c => c.id !== id);
+            localStorage.setItem('site_comments', JSON.stringify(comments));
+            renderComments();
+            showToast("Yorum silindi");
+        }
+
+        function renderComments() {
+            let list = document.getElementById('commentList');
+            list.innerHTML = '';
+            let comments = JSON.parse(localStorage.getItem('site_comments') || '[]');
+            
+            // En son yorum en üstte olacak şekilde ters çevir
+            comments.reverse().forEach(c => {
+                let div = document.createElement('div');
+                div.className = 'single-comment';
+                div.innerHTML = `
+                    <strong>${c.name}</strong><small>${c.date}</small>
+                    <p>${c.text}</p>
+                    <button class="delete-comment" onclick="deleteComment(${c.id})"><i class="fas fa-trash"></i></button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
         window.onload = function() {
             if(localStorage.getItem("theme") === "light") {
                 document.body.classList.add("light-mode");
@@ -800,6 +918,8 @@ apktool d uygulama.apk</code></pre>
                 }
             });
 
+            renderComments(); // Yorumları yükle
+
             fetch('https://api.countapi.xyz/hit/repovahaga-sudo-termux/visits')
                 .then(res => res.json()).then(data => {
                     document.getElementById('hit-counter').innerText = data.value;
@@ -809,4 +929,4 @@ apktool d uygulama.apk</code></pre>
         };
     </script>
 </body>
-</html>
+                                                                                                  </html>
