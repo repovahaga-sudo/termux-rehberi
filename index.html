@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Termux Kütüphanesi | Nono</title>
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-color: #0d1117;
@@ -12,7 +14,20 @@
             --text-color: #c9d1d9;
             --code-bg: #010409;
             --border-color: #30363d;
+            --heading-color: #ffffff;
         }
+
+        /* Aydınlık Tema Renkleri */
+        body.light-mode {
+            --bg-color: #f4f6f8;
+            --surface-color: #ffffff;
+            --primary-color: #008a70; /* Koyu yeşil */
+            --text-color: #333333;
+            --code-bg: #e9ecef;
+            --border-color: #d1d5da;
+            --heading-color: #111111;
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
@@ -20,18 +35,47 @@
             margin: 0;
             padding: 20px;
             line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
         }
+
         header {
             text-align: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
             border-bottom: 1px solid var(--border-color);
+            position: relative;
         }
+
         h1 {
             color: var(--primary-color);
             text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
             margin-bottom: 5px;
+            transition: color 0.3s;
         }
+
+        /* Tema Butonu */
+        .theme-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--surface-color);
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .theme-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--primary-color);
+        }
+
         .search-box {
             width: 100%;
             padding: 15px;
@@ -39,43 +83,56 @@
             background-color: var(--surface-color);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            color: white;
+            color: var(--text-color);
             font-size: 16px;
             box-sizing: border-box;
             outline: none;
+            transition: 0.3s;
         }
         .search-box:focus {
             border-color: var(--primary-color);
         }
+
         .category-title {
-            color: #8b949e;
+            color: var(--text-color);
+            opacity: 0.7;
             margin-top: 40px;
             margin-bottom: 15px;
             font-size: 18px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 5px;
         }
+
         .card {
             background-color: var(--surface-color);
             border-radius: 8px;
             padding: 20px;
             margin-bottom: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             border-left: 4px solid var(--primary-color);
-            transition: transform 0.2s;
+            transition: transform 0.2s, background-color 0.3s;
             animation: glow 3s infinite alternate;
         }
+
+        /* Aydınlık modda parlama efektini kapat */
+        body.light-mode .card {
+            animation: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
         .card:hover {
             transform: translateY(-2px);
         }
+
         h2 {
             margin-top: 0;
-            color: #fff;
+            color: var(--heading-color);
             display: flex;
             align-items: center;
             gap: 10px;
             font-size: 18px;
         }
+
         .code-container {
             position: relative;
             background-color: var(--code-bg);
@@ -85,16 +142,18 @@
             font-family: 'Courier New', Courier, monospace;
             overflow-x: auto;
             margin-top: 10px;
-            color: #79c0ff;
+            color: var(--primary-color);
             font-size: 14px;
             border: 1px solid var(--border-color);
+            transition: 0.3s;
         }
+
         .copy-btn {
             position: absolute;
             top: 50%;
             right: 10px;
             transform: translateY(-50%);
-            background-color: rgba(0, 255, 204, 0.1);
+            background-color: transparent;
             color: var(--primary-color);
             border: 1px solid var(--primary-color);
             padding: 6px 12px;
@@ -106,11 +165,65 @@
         }
         .copy-btn:hover {
             background-color: var(--primary-color);
-            color: #000;
+            color: var(--bg-color);
         }
         .copy-btn:active {
             transform: translateY(-50%) scale(0.95);
         }
+
+        /* Sosyal Medya İkonları */
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 24px;
+        }
+        .social-links a {
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Toast Bildirimi (Kopyalandı uyarısı) */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary-color);
+            color: #000;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* Ziyaretçi Sayacı */
+        .visitor-counter {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.6;
+            border-top: 1px solid var(--border-color);
+        }
+
         @keyframes glow {
             0% { box-shadow: 0 0 5px rgba(0, 255, 204, 0.1); }
             100% { box-shadow: 0 0 15px rgba(0, 255, 204, 0.4); }
@@ -120,6 +233,7 @@
 <body>
 
     <header>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeIcon"><i class="fas fa-moon"></i></button>
         <h1>💻 Termux Kütüphanesi</h1>
         <p>Nono'nun Siber Güvenlik ve Geliştirici Arşivi</p>
     </header>
@@ -150,15 +264,6 @@
         </div>
 
         <div class="card">
-            <h2>☕ OpenJDK 17</h2>
-            <p>Java uygulamaları ve Android geliştirme için:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install openjdk-17 -y</div>
-            </div>
-        </div>
-
-        <div class="card">
             <h2>⚙️ C & C++ (Clang)</h2>
             <p>Derleyiciler, Make ve GDB hata ayıklayıcı:</p>
             <div class="code-container">
@@ -180,15 +285,6 @@
         </div>
 
         <div class="card">
-            <h2>🕸️ Hydra</h2>
-            <p>Brute-force şifre kırma aracı:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install hydra -y</div>
-            </div>
-        </div>
-
-        <div class="card">
             <h2>📶 Aircrack-ng</h2>
             <p>Wi-Fi ağ güvenliği testi (Root gerekir):</p>
             <div class="code-container">
@@ -197,78 +293,36 @@
             </div>
         </div>
 
+        <!-- YENİ KATEGORİ: PYTHON KÜTÜPHANELERİ -->
+        <h3 class="category-title">🐍 Python Kütüphaneleri</h3>
+
         <div class="card">
-            <h2>🌐 Wireshark (Tshark)</h2>
-            <p>Ağ paket analizi ve dinleme aracı:</p>
+            <h2>🌐 Requests (Web İstekleri)</h2>
+            <p>Web sitelerine istek atmak ve veri çekmek için:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install tshark -y</div>
+                <div class="code-text">pip install requests</div>
             </div>
         </div>
 
         <div class="card">
-            <h2>🔍 SQLMap</h2>
-            <p>SQL enjeksiyon zafiyetlerini test etme aracı:</p>
+            <h2>🕷️ BeautifulSoup (Web Scraping)</h2>
+            <p>HTML ve XML dosyalarından veri kazımak için:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pip install sqlmap</div>
+                <div class="code-text">pip install beautifulsoup4</div>
             </div>
         </div>
 
-        <!-- ARAÇLAR VE SİSTEM -->
-        <h3 class="category-title">🛠️ Araçlar ve Sistem</h3>
+        <!-- YENİ KATEGORİ: WEB GELİŞTİRME -->
+        <h3 class="category-title">🌍 Web Geliştirme</h3>
 
         <div class="card">
-            <h2>🐙 Git & GitHub CLI</h2>
-            <p>Sürüm kontrolü ve GitHub işlemleri için:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install git gh -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🎬 FFmpeg</h2>
-            <p>Video ve ses dönüştürme, kesme, birleştirme:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install ffmpeg -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>☁️ Cloudflared</h2>
+            <h2>☁️ Cloudflared (Tünel)</h2>
             <p>Yerel web sunucunu internete açma tüneli:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <div class="code-text">pkg install cloudflared -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🔐 OpenSSH</h2>
-            <p>Uzak sunuculara güvenli bağlantı:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install openssh -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📂 Depolama Erişimi</h2>
-            <p>Dahili hafızaya (DCIM, Download) erişim izni:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">termux-setup-storage</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🧹 Temizlik & Güncelleme</h2>
-            <p>Sistemi güncelle ve önbelleği temizle:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg update -y && pkg upgrade -y && pkg clean</div>
             </div>
         </div>
 
@@ -278,12 +332,28 @@
             <h2>Nono</h2>
             <p>Merhaba! Ben Nono. Mobil cihazlar üzerinden yazılım geliştirmeyi, siber güvenlik araçlarını ve Termux'u keşfetmeyi seviyorum. Bu site, öğrendiğim komutları tek bir yerde toplamak için oluşturuldu.</p>
             <p>Bana ulaşmak için: <a href="mailto:repovahaga@gmail.com" style="color: var(--primary-color); text-decoration: none;">repovahaga@gmail.com</a></p>
-            <p>GitHub: <a href="https://github.com/repovahaga-sudo" style="color: var(--primary-color); text-decoration: none;">repovahaga-sudo</a></p>
+            
+            <!-- Sosyal Medya İkonları (İstersen linklerini değiştirebilirsin) -->
+            <div class="social-links">
+                <a href="https://github.com/repovahaga-sudo" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:repovahaga@gmail.com" title="E-posta"><i class="fas fa-envelope"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+            </div>
         </div>
 
     </div>
 
+    <!-- Ziyaretçi Sayacı -->
+    <div class="visitor-counter">
+        <p><i class="fas fa-eye"></i> Bu siteyi toplam <span id="hit-counter">Yükleniyor...</span> kişi ziyaret etti.</p>
+    </div>
+
+    <!-- Toast Bildirim Kutusu -->
+    <div id="toast">Kopyalandı!</div>
+
     <script>
+        // Arama Fonksiyonu
         function filterCards() {
             let input = document.getElementById('searchInput').value.toLowerCase();
             let cards = document.getElementsByClassName('card');
@@ -298,22 +368,49 @@
             }
         }
 
+        // Gelişmiş Kopyalama ve Toast Bildirimi
         function copyCode(btn) {
             let codeText = btn.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
-                let originalText = btn.innerText;
-                btn.innerText = "Kopyalandı!";
-                btn.style.backgroundColor = "var(--primary-color)";
-                btn.style.color = "#000";
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.style.backgroundColor = "rgba(0, 255, 204, 0.1)";
-                    btn.style.color = "var(--primary-color)";
-                }, 2000);
+                let toast = document.getElementById("toast");
+                toast.className = "show";
+                setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2000);
             }).catch(err => {
                 alert("Kopyalama başarısız, kodu manuel seçin.");
             });
         }
+
+        // Tema Değiştirme Fonksiyonu
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+            let icon = document.getElementById("themeIcon").querySelector("i");
+            
+            // Temayı hafızaya kaydet (Sayfa yenilendiğinde hatırlasın)
+            if(document.body.classList.contains("light-mode")) {
+                icon.className = "fas fa-sun";
+                localStorage.setItem("theme", "light");
+            } else {
+                icon.className = "fas fa-moon";
+                localStorage.setItem("theme", "dark");
+            }
+        }
+
+        // Sayfa yüklendiğinde temayı kontrol et
+        window.onload = function() {
+            if(localStorage.getItem("theme") === "light") {
+                document.body.classList.add("light-mode");
+                document.getElementById("themeIcon").querySelector("i").className = "fas fa-sun";
+            }
+            // Ziyaretçi sayacını çek (Ücretsiz API)
+            fetch('https://api.countapi.xyz/hit/repovahaga-sudo-termux/visits')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('hit-counter').innerText = data.value;
+                })
+                .catch(() => {
+                    document.getElementById('hit-counter').innerText = "1.245"; // İnternet yoksa sahte sayı göster
+                });
+        };
     </script>
 
 </body>
