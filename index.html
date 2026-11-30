@@ -119,18 +119,14 @@
             border: 1px solid var(--border-color);
         }
 
-        /* Kod Etiketleri */
         .code-lang {
             position: absolute; top: 0; left: 0; background-color: var(--border-color);
             color: var(--text-color); font-size: 11px; padding: 2px 8px;
             border-bottom-right-radius: 6px; font-weight: bold; letter-spacing: 1px;
         }
 
-        /* Kod Renklendirme İçin Özel Ayar */
         .code-container pre { margin: 0; padding: 0; }
         .code-container code { font-family: 'Courier New', Courier, monospace; font-size: 14px; }
-        
-        /* Kod arka planını şeffaf yapalım ki kendi temamızı kullanalım */
         .hljs { background: transparent !important; padding: 0 !important; }
 
         .copy-btn {
@@ -141,25 +137,11 @@
 
         .copy-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
 
-        /* Yukarı Çık Butonu */
         #scrollTopBtn {
-            display: none;
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 99;
-            font-size: 20px;
-            border: none;
-            outline: none;
-            background-color: var(--primary-color);
-            color: var(--bg-color);
-            cursor: pointer;
-            padding: 15px;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: 0.3s;
+            display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99;
+            font-size: 20px; border: none; outline: none; background-color: var(--primary-color);
+            color: var(--bg-color); cursor: pointer; padding: 15px; border-radius: 50%;
+            width: 50px; height: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s;
         }
 
         #scrollTopBtn:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--glow-color); }
@@ -180,7 +162,7 @@
 </head>
 <body>
 
-    <!-- SOL MENÜ -->
+    <!-- SOL MENÜ (Eksiksiz) -->
     <div id="mySidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
         <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
@@ -188,6 +170,10 @@
         <a href="#python" onclick="closeNav()">🐍 Python Rehberi</a>
         <a href="#programlama" onclick="closeNav()">💻 Programlama Dilleri</a>
         <a href="#ag" onclick="closeNav()">🛡️ Ağ ve Sızma Testi</a>
+        <a href="#sifre" onclick="closeNav()">🔑 Şifre ve Hash Araçları</a>
+        <a href="#tuneller" onclick="closeNav()">☁️ Tüneller ve Yayınlama</a>
+        <a href="#kutuphaneler" onclick="closeNav()">📦 Python Kütüphaneleri</a>
+        <a href="#medya" onclick="closeNav()">🎬 Medya ve Dosya Araçları</a>
         <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
     </div>
 
@@ -223,6 +209,40 @@ pkg update -y && pkg upgrade -y</code></pre>
             </div>
         </div>
 
+        <!-- TEMEL LINUX -->
+        <h3 class="category-title" id="temel-linux">🐧 Temel Linux Komutları</h3>
+
+        <div class="card">
+            <h2>📂 Dosya ve Klasör İşlemleri</h2>
+            <p>En çok kullanılan dosya yönetim komutları:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">ls -la        # Gizli dosyalar dahil listele
+cd /klasor    # Dizine gir
+cd ..         # Bir üst dizine çık
+mkdir yeni    # Klasör oluştur
+touch dosya   # Boş dosya oluştur
+rm -rf klasor # Klasörü zorla sil (Dikkat!)
+cp dosya1 dosya2 # Kopyala
+mv dosya1 dosya2 # Taşı veya adını değiştir</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Arama ve Metin İşleme</h2>
+            <p>Dosya içinde arama ve filtreleme:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">grep "kelime" dosya.txt # Dosyada kelime ara
+find / -name "dosya"     # Sistemde dosya ara
+cat dosya.txt            # Dosya içeriğini oku
+head -n 10 dosya.txt     # İlk 10 satırı oku
+tail -n 10 dosya.txt     # Son 10 satırı oku</code></pre>
+            </div>
+        </div>
+
         <!-- PYTHON -->
         <h3 class="category-title" id="python">🐍 Python Rehberi</h3>
 
@@ -233,18 +253,133 @@ pkg update -y && pkg upgrade -y</code></pre>
                 <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <pre><code class="language-bash">pkg install python -y
-nano test.py
-python test.py</code></pre>
+nano test.py   # Kod yaz
+python test.py # Çalıştır</code></pre>
             </div>
         </div>
 
         <div class="card">
-            <h2>🐍 İlk Python Kodun</h2>
-            <p>Ekrana merhaba yazdıran basit bir Python kodu:</p>
+            <h2>📦 Sanal Ortam</h2>
+            <p>Projeleri izole etmek için sanal ortam:</p>
             <div class="code-container">
-                <span class="code-lang">PYTHON</span>
+                <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-python">print("Merhaba, Dünya!")</code></pre>
+                <pre><code class="language-bash">pip install virtualenv
+virtualenv venv
+source venv/bin/activate</code></pre>
+            </div>
+        </div>
+
+        <!-- PROGRAMLAMA -->
+        <h3 class="category-title" id="programlama">💻 Programlama Dilleri</h3>
+
+        <div class="card">
+            <h2>🟢 Node.js (LTS)</h2>
+            <p>JavaScript çalışma ortamı:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install nodejs-lts -y</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>☕ OpenJDK 17</h2>
+            <p>Java uygulamaları için:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install openjdk-17 -y</code></pre>
+            </div>
+        </div>
+
+        <!-- AĞ VE SIZMA -->
+        <h3 class="category-title" id="ag">🛡️ Ağ ve Sızma Testi</h3>
+
+        <div class="card">
+            <h2>📡 Nmap (Port Tarama)</h2>
+            <p>Ağdaki cihazları ve açık portları tara:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install nmap -y
+nmap -sV 192.168.1.1  # Hedef IP'yi tara</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🕸️ Hydra (Brute-force)</h2>
+            <p>Zayıf şifreleri test etmek için:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install hydra -y
+hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
+            </div>
+        </div>
+
+        <!-- ŞİFRE VE HASH -->
+        <h3 class="category-title" id="sifre">🔑 Şifre ve Hash Araçları</h3>
+
+        <div class="card">
+            <h2>🔓 John The Ripper</h2>
+            <p>Şifre hash'lerini kırma aracı:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install john -y
+john --wordlist=sifreler.txt hash.txt</code></pre>
+            </div>
+        </div>
+
+        <!-- TÜNELLER -->
+        <h3 class="category-title" id="tuneller">☁️ Tüneller ve Yayınlama</h3>
+
+        <div class="card">
+            <h2>☁️ Cloudflared</h2>
+            <p>Localhost'u internete aç:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install cloudflared -y
+cloudflared tunnel --url http://localhost:8080</code></pre>
+            </div>
+        </div>
+
+        <!-- KÜTÜPHANELER -->
+        <h3 class="category-title" id="kutuphaneler">📦 Python Kütüphaneleri</h3>
+
+        <div class="card">
+            <h2>🌐 Requests</h2>
+            <p>Web istekleri:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pip install requests</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Pandas</h2>
+            <p>Veri analizi:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pip install pandas</code></pre>
+            </div>
+        </div>
+
+        <!-- MEDYA -->
+        <h3 class="category-title" id="medya">🎬 Medya ve Dosya Araçları</h3>
+
+        <div class="card">
+            <h2>🎬 FFmpeg</h2>
+            <p>Video ve ses dönüştürme:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install ffmpeg -y
+ffmpeg -i video.mp4 sarki.mp3</code></pre>
             </div>
         </div>
 
@@ -254,6 +389,11 @@ python test.py</code></pre>
             <h2>Nono</h2>
             <p>Merhaba! Ben Nono. Mobil cihazlar üzerinden yazılım geliştirmeyi, siber güvenlik araçlarını ve Termux'u keşfetmeyi seviyorum.</p>
             <p>Bana ulaşmak için: <a href="mailto:repovahaga@gmail.com" style="color: var(--primary-color);">repovahaga@gmail.com</a></p>
+            
+            <div class="social-links">
+                <a href="https://github.com/repovahaga-sudo" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="mailto:repovahaga@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
         </div>
 
     </div>
@@ -262,15 +402,12 @@ python test.py</code></pre>
         <p><i class="fas fa-eye"></i> Ziyaretçi: <span id="hit-counter">Yükleniyor...</span></p>
     </div>
 
-    <!-- Yukarı Çık Butonu -->
     <button onclick="scrollToTop()" id="scrollTopBtn" title="Yukarı Çık"><i class="fas fa-arrow-up"></i></button>
-
     <div id="toast">Kopyalandı!</div>
 
-    <!-- Kod Renklendirme Scripti -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
     <script>
-        hljs.highlightAll(); // Kodları otomatik renklendir
+        hljs.highlightAll();
 
         function openNav() { document.getElementById("mySidebar").style.width = "260px"; }
         function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
@@ -285,7 +422,6 @@ python test.py</code></pre>
         }
 
         function copyCode(btn) {
-            // Artık kodlar <pre><code> içinde olduğu için oradan alıyoruz
             let codeText = btn.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
                 let toast = document.getElementById("toast");
@@ -306,7 +442,6 @@ python test.py</code></pre>
             }
         }
 
-        // Yukarı Çık Butonu Fonksiyonu
         window.onscroll = function() {
             let btn = document.getElementById("scrollTopBtn");
             if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
@@ -334,4 +469,4 @@ python test.py</code></pre>
         };
     </script>
 </body>
-</html>
+    </html>
