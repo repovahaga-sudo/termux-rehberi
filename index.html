@@ -8,6 +8,10 @@
     
     <title>Termux Kütüphanesi | Nono</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Kod Renklendirme Kütüphanesi (Highlight.js) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    
     <style>
         :root {
             --bg-color: #0d1117;
@@ -31,17 +35,9 @@
             --glow-color: rgba(0, 138, 112, 0.2);
         }
 
-        /* Özel Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-color);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary-color);
-            border-radius: 4px;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
 
         body {
             background-color: var(--bg-color);
@@ -54,73 +50,31 @@
         }
 
         .sidebar {
-            height: 100%;
-            width: 0;
-            position: fixed;
-            z-index: 1001;
-            top: 0;
-            left: 0;
-            background-color: var(--surface-color);
-            border-right: 1px solid var(--border-color);
-            overflow-x: hidden;
-            transition: 0.3s;
-            padding-top: 60px;
+            height: 100%; width: 0; position: fixed; z-index: 1001; top: 0; left: 0;
+            background-color: var(--surface-color); border-right: 1px solid var(--border-color);
+            overflow-x: hidden; transition: 0.3s; padding-top: 60px;
         }
 
         .sidebar a {
-            padding: 12px 20px;
-            text-decoration: none;
-            font-size: 15px;
-            color: var(--text-color);
-            display: block;
-            transition: 0.2s;
-            border-bottom: 1px solid var(--border-color);
+            padding: 12px 20px; text-decoration: none; font-size: 15px; color: var(--text-color);
+            display: block; transition: 0.2s; border-bottom: 1px solid var(--border-color);
         }
 
-        .sidebar a:hover {
-            background-color: var(--bg-color);
-            color: var(--primary-color);
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .sidebar .closebtn {
-            position: absolute;
-            top: 10px;
-            right: 20px;
-            font-size: 30px;
-            color: var(--text-color);
-            cursor: pointer;
-        }
+        .sidebar a:hover { background-color: var(--bg-color); color: var(--primary-color); border-left: 4px solid var(--primary-color); }
+        .sidebar .closebtn { position: absolute; top: 10px; right: 20px; font-size: 30px; color: var(--text-color); cursor: pointer; }
 
         .openbtn {
-            font-size: 20px;
-            cursor: pointer;
-            background-color: var(--surface-color);
-            color: var(--primary-color);
-            padding: 10px 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            z-index: 1000;
+            font-size: 20px; cursor: pointer; background-color: var(--surface-color); color: var(--primary-color);
+            padding: 10px 15px; border: 1px solid var(--border-color); border-radius: 5px;
+            position: fixed; top: 20px; left: 20px; z-index: 1000;
         }
 
         header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-            position: relative;
-            margin-top: 50px;
+            text-align: center; margin-bottom: 30px; padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color); position: relative; margin-top: 50px;
         }
 
-        /* Animasyonlu Başlık */
-        h1 {
-            color: var(--primary-color);
-            animation: pulse-glow 3s infinite;
-            margin-bottom: 10px;
-        }
+        h1 { color: var(--primary-color); animation: pulse-glow 3s infinite; margin-bottom: 10px; }
 
         @keyframes pulse-glow {
             0% { text-shadow: 0 0 5px var(--glow-color); }
@@ -129,171 +83,99 @@
         }
 
         .theme-btn {
-            position: absolute;
-            top: 0;
-            right: 0;
-            background: var(--surface-color);
-            color: var(--primary-color);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            font-size: 18px;
-            transition: 0.3s;
+            position: absolute; top: 0; right: 0; background: var(--surface-color); color: var(--primary-color);
+            border: 1px solid var(--border-color); border-radius: 50%; width: 40px; height: 40px;
+            cursor: pointer; font-size: 18px; transition: 0.3s;
         }
 
-        .theme-btn:hover {
-            transform: rotate(15deg) scale(1.1);
-        }
+        .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
         .search-box {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 20px;
-            background-color: var(--surface-color);
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            color: var(--text-color);
-            font-size: 16px;
-            box-sizing: border-box;
-            transition: 0.3s;
+            width: 100%; padding: 15px; margin-bottom: 20px; background-color: var(--surface-color);
+            border: 2px solid var(--border-color); border-radius: 8px; color: var(--text-color);
+            font-size: 16px; box-sizing: border-box; transition: 0.3s;
         }
         
-        .search-box:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 10px var(--glow-color);
-        }
+        .search-box:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 10px var(--glow-color); }
 
         .category-title {
-            color: var(--text-color);
-            opacity: 0.7;
-            margin-top: 40px;
-            margin-bottom: 15px;
-            font-size: 18px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 5px;
-            scroll-margin-top: 20px;
+            color: var(--text-color); opacity: 0.7; margin-top: 40px; margin-bottom: 15px;
+            font-size: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; scroll-margin-top: 20px;
         }
 
         .card {
-            background-color: var(--surface-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-left: 4px solid var(--primary-color);
+            background-color: var(--surface-color); border-radius: 8px; padding: 20px; margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 4px solid var(--primary-color);
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .card:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.2), 0 0 10px var(--glow-color);
-        }
+        .card:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 8px 15px rgba(0,0,0,0.2), 0 0 10px var(--glow-color); }
 
-        h2 {
-            margin-top: 0;
-            color: var(--heading-color);
-            font-size: 18px;
-        }
+        h2 { margin-top: 0; color: var(--heading-color); font-size: 18px; }
 
         .code-container {
-            position: relative;
-            background-color: var(--code-bg);
-            padding: 35px 15px 15px 15px; /* Üstten boşluk dil etiketi için */
-            padding-right: 90px;
-            border-radius: 6px;
-            font-family: 'Courier New', Courier, monospace;
-            overflow-x: auto;
-            margin-top: 10px;
-            color: var(--primary-color);
-            font-size: 14px;
+            position: relative; background-color: var(--code-bg); padding: 35px 15px 15px 15px;
+            padding-right: 90px; border-radius: 6px; overflow-x: auto; margin-top: 10px;
             border: 1px solid var(--border-color);
-            white-space: pre-wrap;
         }
 
-        /* Kod Dili Etiketi */
+        /* Kod Etiketleri */
         .code-lang {
-            position: absolute;
-            top: 0;
-            left: 0;
-            background-color: var(--border-color);
-            color: var(--text-color);
-            font-size: 11px;
-            padding: 2px 8px;
-            border-bottom-right-radius: 6px;
-            font-weight: bold;
-            letter-spacing: 1px;
+            position: absolute; top: 0; left: 0; background-color: var(--border-color);
+            color: var(--text-color); font-size: 11px; padding: 2px 8px;
+            border-bottom-right-radius: 6px; font-weight: bold; letter-spacing: 1px;
         }
+
+        /* Kod Renklendirme İçin Özel Ayar */
+        .code-container pre { margin: 0; padding: 0; }
+        .code-container code { font-family: 'Courier New', Courier, monospace; font-size: 14px; }
+        
+        /* Kod arka planını şeffaf yapalım ki kendi temamızı kullanalım */
+        .hljs { background: transparent !important; padding: 0 !important; }
 
         .copy-btn {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            background-color: transparent;
-            color: var(--primary-color);
-            border: 1px solid var(--primary-color);
-            padding: 4px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 12px;
-            transition: 0.2s;
+            position: absolute; top: 8px; right: 8px; background-color: transparent; color: var(--primary-color);
+            border: 1px solid var(--primary-color); padding: 4px 10px; border-radius: 4px;
+            cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s; z-index: 10;
         }
 
-        .copy-btn:hover {
+        .copy-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
+
+        /* Yukarı Çık Butonu */
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            font-size: 20px;
+            border: none;
+            outline: none;
             background-color: var(--primary-color);
             color: var(--bg-color);
-        }
-
-        #toast {
-            visibility: hidden;
-            min-width: 250px;
-            background-color: var(--primary-color);
-            color: #000;
-            text-align: center;
-            border-radius: 8px;
-            padding: 16px;
-            position: fixed;
-            z-index: 1002;
-            left: 50%;
-            bottom: 30px;
-            transform: translateX(-50%);
-            font-size: 16px;
-            font-weight: bold;
-            opacity: 0;
-            transition: opacity 0.3s, bottom 0.3s;
-        }
-        #toast.show {
-            visibility: visible;
-            opacity: 1;
-            bottom: 50px;
-        }
-
-        .visitor-counter {
-            text-align: center;
-            margin-top: 40px;
+            cursor: pointer;
             padding: 15px;
-            font-size: 14px;
-            opacity: 0.6;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 15px;
-            font-size: 24px;
-        }
-        .social-links a {
-            color: var(--text-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             transition: 0.3s;
         }
-        .social-links a:hover {
-            color: var(--primary-color);
-            transform: scale(1.2);
+
+        #scrollTopBtn:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--glow-color); }
+
+        #toast {
+            visibility: hidden; min-width: 250px; background-color: var(--primary-color); color: #000;
+            text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 1002;
+            left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 16px; font-weight: bold;
+            opacity: 0; transition: opacity 0.3s, bottom 0.3s;
         }
+        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+
+        .visitor-counter { text-align: center; margin-top: 40px; padding: 15px; font-size: 14px; opacity: 0.6; border-top: 1px solid var(--border-color); }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; font-size: 24px; }
+        .social-links a { color: var(--text-color); transition: 0.3s; }
+        .social-links a:hover { color: var(--primary-color); transform: scale(1.2); }
     </style>
 </head>
 <body>
@@ -306,10 +188,6 @@
         <a href="#python" onclick="closeNav()">🐍 Python Rehberi</a>
         <a href="#programlama" onclick="closeNav()">💻 Programlama Dilleri</a>
         <a href="#ag" onclick="closeNav()">🛡️ Ağ ve Sızma Testi</a>
-        <a href="#sifre" onclick="closeNav()">🔑 Şifre ve Hash Araçları</a>
-        <a href="#tuneller" onclick="closeNav()">☁️ Tüneller ve Yayınlama</a>
-        <a href="#kutuphaneler" onclick="closeNav()">📦 Python Kütüphaneleri</a>
-        <a href="#medya" onclick="closeNav()">🎬 Medya ve Dosya Araçları</a>
         <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
     </div>
 
@@ -340,23 +218,8 @@
             <div class="code-container">
                 <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">termux-setup-storage
-pkg update -y && pkg upgrade -y</div>
-            </div>
-        </div>
-
-        <!-- TEMEL LINUX -->
-        <h3 class="category-title" id="temel-linux">🐧 Temel Linux Komutları</h3>
-
-        <div class="card">
-            <h2>📂 Dosya ve Klasör İşlemleri</h2>
-            <p>En çok kullanılan dosya yönetim komutları:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">ls -la        # Gizli dosyalar dahil listele
-cd /klasor    # Dizine gir
-mkdir yeni    # Klasör oluştur</div>
+                <pre><code class="language-bash">termux-setup-storage
+pkg update -y && pkg upgrade -y</code></pre>
             </div>
         </div>
 
@@ -369,9 +232,9 @@ mkdir yeni    # Klasör oluştur</div>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install python -y
-nano test.py   # Kod yaz
-python test.py # Çalıştır</div>
+                <pre><code class="language-bash">pkg install python -y
+nano test.py
+python test.py</code></pre>
             </div>
         </div>
 
@@ -381,21 +244,7 @@ python test.py # Çalıştır</div>
             <div class="code-container">
                 <span class="code-lang">PYTHON</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">print("Merhaba, Dünya!")</div>
-            </div>
-        </div>
-
-        <!-- AĞ VE SIZMA -->
-        <h3 class="category-title" id="ag">🛡️ Ağ ve Sızma Testi</h3>
-
-        <div class="card">
-            <h2>📡 Nmap (Port Tarama)</h2>
-            <p>Ağdaki cihazları ve açık portları tara:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install nmap -y
-nmap -sV 192.168.1.1</div>
+                <pre><code class="language-python">print("Merhaba, Dünya!")</code></pre>
             </div>
         </div>
 
@@ -413,9 +262,16 @@ nmap -sV 192.168.1.1</div>
         <p><i class="fas fa-eye"></i> Ziyaretçi: <span id="hit-counter">Yükleniyor...</span></p>
     </div>
 
+    <!-- Yukarı Çık Butonu -->
+    <button onclick="scrollToTop()" id="scrollTopBtn" title="Yukarı Çık"><i class="fas fa-arrow-up"></i></button>
+
     <div id="toast">Kopyalandı!</div>
 
+    <!-- Kod Renklendirme Scripti -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
     <script>
+        hljs.highlightAll(); // Kodları otomatik renklendir
+
         function openNav() { document.getElementById("mySidebar").style.width = "260px"; }
         function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
 
@@ -429,6 +285,7 @@ nmap -sV 192.168.1.1</div>
         }
 
         function copyCode(btn) {
+            // Artık kodlar <pre><code> içinde olduğu için oradan alıyoruz
             let codeText = btn.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
                 let toast = document.getElementById("toast");
@@ -447,6 +304,20 @@ nmap -sV 192.168.1.1</div>
                 icon.className = "fas fa-moon";
                 localStorage.setItem("theme", "dark");
             }
+        }
+
+        // Yukarı Çık Butonu Fonksiyonu
+        window.onscroll = function() {
+            let btn = document.getElementById("scrollTopBtn");
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
         window.onload = function() {
