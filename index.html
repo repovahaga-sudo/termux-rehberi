@@ -7,9 +7,11 @@
     <meta name="google-site-verification" content="kD-b3Lq0dRbz7_Tvbjw4mCEjlbKhxVYOnUK_kaq6888" />
     
     <title>Termux Kütüphanesi | Nono</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Kod Renklendirme Kütüphanesi (Highlight.js) -->
+    <!-- Sekme Simgesi (Favicon) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
     
     <style>
@@ -49,17 +51,28 @@
             transition: background-color 0.3s, color 0.3s;
         }
 
+        /* OKUMA ÇUBUĞU */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary-color);
+            width: 0%;
+            z-index: 9999;
+            box-shadow: 0 0 10px var(--glow-color);
+            transition: width 0.1s;
+        }
+
         .sidebar {
             height: 100%; width: 0; position: fixed; z-index: 1001; top: 0; left: 0;
             background-color: var(--surface-color); border-right: 1px solid var(--border-color);
             overflow-x: hidden; transition: 0.3s; padding-top: 60px;
         }
-
         .sidebar a {
             padding: 12px 20px; text-decoration: none; font-size: 15px; color: var(--text-color);
             display: block; transition: 0.2s; border-bottom: 1px solid var(--border-color);
         }
-
         .sidebar a:hover { background-color: var(--bg-color); color: var(--primary-color); border-left: 4px solid var(--primary-color); }
         .sidebar .closebtn { position: absolute; top: 10px; right: 20px; font-size: 30px; color: var(--text-color); cursor: pointer; }
 
@@ -75,7 +88,6 @@
         }
 
         h1 { color: var(--primary-color); animation: pulse-glow 3s infinite; margin-bottom: 10px; }
-
         @keyframes pulse-glow {
             0% { text-shadow: 0 0 5px var(--glow-color); }
             50% { text-shadow: 0 0 20px var(--primary-color); }
@@ -87,16 +99,24 @@
             border: 1px solid var(--border-color); border-radius: 50%; width: 40px; height: 40px;
             cursor: pointer; font-size: 18px; transition: 0.3s;
         }
-
         .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
         .search-box {
-            width: 100%; padding: 15px; margin-bottom: 20px; background-color: var(--surface-color);
+            width: 100%; padding: 15px; margin-bottom: 15px; background-color: var(--surface-color);
             border: 2px solid var(--border-color); border-radius: 8px; color: var(--text-color);
             font-size: 16px; box-sizing: border-box; transition: 0.3s;
         }
-        
         .search-box:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 10px var(--glow-color); }
+
+        .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .filter-btn {
+            background-color: var(--surface-color); border: 1px solid var(--border-color);
+            color: var(--text-color); padding: 8px 15px; border-radius: 20px;
+            cursor: pointer; font-size: 13px; transition: 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color); color: var(--bg-color); border-color: var(--primary-color);
+        }
 
         .category-title {
             color: var(--text-color); opacity: 0.7; margin-top: 40px; margin-bottom: 15px;
@@ -108,9 +128,7 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 4px solid var(--primary-color);
             transition: transform 0.3s, box-shadow 0.3s;
         }
-
         .card:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 8px 15px rgba(0,0,0,0.2), 0 0 10px var(--glow-color); }
-
         h2 { margin-top: 0; color: var(--heading-color); font-size: 18px; }
 
         .code-container {
@@ -118,13 +136,11 @@
             padding-right: 90px; border-radius: 6px; overflow-x: auto; margin-top: 10px;
             border: 1px solid var(--border-color);
         }
-
         .code-lang {
             position: absolute; top: 0; left: 0; background-color: var(--border-color);
             color: var(--text-color); font-size: 11px; padding: 2px 8px;
             border-bottom-right-radius: 6px; font-weight: bold; letter-spacing: 1px;
         }
-
         .code-container pre { margin: 0; padding: 0; }
         .code-container code { font-family: 'Courier New', Courier, monospace; font-size: 14px; }
         .hljs { background: transparent !important; padding: 0 !important; }
@@ -134,8 +150,14 @@
             border: 1px solid var(--primary-color); padding: 4px 10px; border-radius: 4px;
             cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s; z-index: 10;
         }
-
         .copy-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
+        
+        /* Kopyalandı Buton Efekti */
+        .copy-btn.copied {
+            background-color: #238636 !important;
+            color: white !important;
+            border-color: #238636 !important;
+        }
 
         #scrollTopBtn {
             display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99;
@@ -143,7 +165,6 @@
             color: var(--bg-color); cursor: pointer; padding: 15px; border-radius: 50%;
             width: 50px; height: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s;
         }
-
         #scrollTopBtn:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--glow-color); }
 
         #toast {
@@ -162,17 +183,15 @@
 </head>
 <body>
 
-    <!-- SOL MENÜ (Eksiksiz) -->
+    <!-- Okuma Çubuğu -->
+    <div id="progress-bar"></div>
+
     <div id="mySidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
         <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
         <a href="#temel-linux" onclick="closeNav()">🐧 Temel Linux Komutları</a>
         <a href="#python" onclick="closeNav()">🐍 Python Rehberi</a>
-        <a href="#programlama" onclick="closeNav()">💻 Programlama Dilleri</a>
         <a href="#ag" onclick="closeNav()">🛡️ Ağ ve Sızma Testi</a>
-        <a href="#sifre" onclick="closeNav()">🔑 Şifre ve Hash Araçları</a>
-        <a href="#tuneller" onclick="closeNav()">☁️ Tüneller ve Yayınlama</a>
-        <a href="#kutuphaneler" onclick="closeNav()">📦 Python Kütüphaneleri</a>
         <a href="#medya" onclick="closeNav()">🎬 Medya ve Dosya Araçları</a>
         <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
     </div>
@@ -187,18 +206,22 @@
 
     <input type="text" id="searchInput" class="search-box" placeholder="Aradığın komutu yaz (örn: nmap, git, python)..." onkeyup="filterCards()">
 
+    <div class="filter-buttons" id="filterContainer">
+        <button class="filter-btn active" onclick="filterByCategory('all', this)">Tümü</button>
+        <button class="filter-btn" onclick="filterByCategory('kurulum', this)">Kurulum</button>
+        <button class="filter-btn" onclick="filterByCategory('python', this)">Python</button>
+        <button class="filter-btn" onclick="filterByCategory('ag', this)">Sızma Testi</button>
+    </div>
+
     <div id="cardContainer">
         
-        <!-- KURULUM -->
         <h3 class="category-title" id="kurulum">📥 Termux Kurulumu</h3>
-        
-        <div class="card">
+        <div class="card" data-category="kurulum">
             <h2>📱 Termux Nereden İndirilir?</h2>
-            <p>Termux'u Google Play'den indirmeyin (eski sürümdür). Resmi ve güncel sürüm için F-Droid kullanın:</p>
+            <p>Termux'u Google Play'den indirmeyin. F-Droid kullanın:</p>
             <p>🔗 <a href="https://f-droid.org/packages/com.termux/" target="_blank" style="color: var(--primary-color);">F-Droid Termux İndirme Linki</a></p>
         </div>
-
-        <div class="card">
+        <div class="card" data-category="kurulum">
             <h2>⚙️ İlk Kurulum</h2>
             <p>Depolama izni ve paket güncellemesi:</p>
             <div class="code-container">
@@ -209,170 +232,32 @@ pkg update -y && pkg upgrade -y</code></pre>
             </div>
         </div>
 
-        <!-- TEMEL LINUX -->
-        <h3 class="category-title" id="temel-linux">🐧 Temel Linux Komutları</h3>
-
-        <div class="card">
-            <h2>📂 Dosya ve Klasör İşlemleri</h2>
-            <p>En çok kullanılan dosya yönetim komutları:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">ls -la        # Gizli dosyalar dahil listele
-cd /klasor    # Dizine gir
-cd ..         # Bir üst dizine çık
-mkdir yeni    # Klasör oluştur
-touch dosya   # Boş dosya oluştur
-rm -rf klasor # Klasörü zorla sil (Dikkat!)
-cp dosya1 dosya2 # Kopyala
-mv dosya1 dosya2 # Taşı veya adını değiştir</code></pre>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🔍 Arama ve Metin İşleme</h2>
-            <p>Dosya içinde arama ve filtreleme:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">grep "kelime" dosya.txt # Dosyada kelime ara
-find / -name "dosya"     # Sistemde dosya ara
-cat dosya.txt            # Dosya içeriğini oku
-head -n 10 dosya.txt     # İlk 10 satırı oku
-tail -n 10 dosya.txt     # Son 10 satırı oku</code></pre>
-            </div>
-        </div>
-
-        <!-- PYTHON -->
         <h3 class="category-title" id="python">🐍 Python Rehberi</h3>
-
-        <div class="card">
+        <div class="card" data-category="python">
             <h2>🐍 Kurulum ve Çalıştırma</h2>
             <p>Python'u kur ve ilk kodunu çalıştır:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <pre><code class="language-bash">pkg install python -y
-nano test.py   # Kod yaz
-python test.py # Çalıştır</code></pre>
+nano test.py</code></pre>
             </div>
         </div>
 
-        <div class="card">
-            <h2>📦 Sanal Ortam</h2>
-            <p>Projeleri izole etmek için sanal ortam:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pip install virtualenv
-virtualenv venv
-source venv/bin/activate</code></pre>
-            </div>
-        </div>
-
-        <!-- PROGRAMLAMA -->
-        <h3 class="category-title" id="programlama">💻 Programlama Dilleri</h3>
-
-        <div class="card">
-            <h2>🟢 Node.js (LTS)</h2>
-            <p>JavaScript çalışma ortamı:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install nodejs-lts -y</code></pre>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>☕ OpenJDK 17</h2>
-            <p>Java uygulamaları için:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install openjdk-17 -y</code></pre>
-            </div>
-        </div>
-
-        <!-- AĞ VE SIZMA -->
         <h3 class="category-title" id="ag">🛡️ Ağ ve Sızma Testi</h3>
-
-        <div class="card">
+        <div class="card" data-category="ag">
             <h2>📡 Nmap (Port Tarama)</h2>
             <p>Ağdaki cihazları ve açık portları tara:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <pre><code class="language-bash">pkg install nmap -y
-nmap -sV 192.168.1.1  # Hedef IP'yi tara</code></pre>
+nmap -sV 192.168.1.1</code></pre>
             </div>
         </div>
 
-        <div class="card">
-            <h2>🕸️ Hydra (Brute-force)</h2>
-            <p>Zayıf şifreleri test etmek için:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install hydra -y
-hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
-            </div>
-        </div>
-
-        <!-- ŞİFRE VE HASH -->
-        <h3 class="category-title" id="sifre">🔑 Şifre ve Hash Araçları</h3>
-
-        <div class="card">
-            <h2>🔓 John The Ripper</h2>
-            <p>Şifre hash'lerini kırma aracı:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install john -y
-john --wordlist=sifreler.txt hash.txt</code></pre>
-            </div>
-        </div>
-
-        <!-- TÜNELLER -->
-        <h3 class="category-title" id="tuneller">☁️ Tüneller ve Yayınlama</h3>
-
-        <div class="card">
-            <h2>☁️ Cloudflared</h2>
-            <p>Localhost'u internete aç:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install cloudflared -y
-cloudflared tunnel --url http://localhost:8080</code></pre>
-            </div>
-        </div>
-
-        <!-- KÜTÜPHANELER -->
-        <h3 class="category-title" id="kutuphaneler">📦 Python Kütüphaneleri</h3>
-
-        <div class="card">
-            <h2>🌐 Requests</h2>
-            <p>Web istekleri:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pip install requests</code></pre>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📊 Pandas</h2>
-            <p>Veri analizi:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pip install pandas</code></pre>
-            </div>
-        </div>
-
-        <!-- MEDYA -->
         <h3 class="category-title" id="medya">🎬 Medya ve Dosya Araçları</h3>
-
-        <div class="card">
+        <div class="card" data-category="medya">
             <h2>🎬 FFmpeg</h2>
             <p>Video ve ses dönüştürme:</p>
             <div class="code-container">
@@ -383,13 +268,11 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
             </div>
         </div>
 
-        <!-- HAKKIMDA -->
         <h3 class="category-title" id="hakkimda">👤 Hakkımda</h3>
         <div class="card" style="border-left-color: #ff4500;">
             <h2>Nono</h2>
-            <p>Merhaba! Ben Nono. Mobil cihazlar üzerinden yazılım geliştirmeyi, siber güvenlik araçlarını ve Termux'u keşfetmeyi seviyorum.</p>
-            <p>Bana ulaşmak için: <a href="mailto:repovahaga@gmail.com" style="color: var(--primary-color);">repovahaga@gmail.com</a></p>
-            
+            <p>Mobil cihazlar üzerinden yazılım geliştirmeyi seviyorum.</p>
+            <p>İletişim: <a href="mailto:repovahaga@gmail.com" style="color: var(--primary-color);">repovahaga@gmail.com</a></p>
             <div class="social-links">
                 <a href="https://github.com/repovahaga-sudo" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="mailto:repovahaga@gmail.com"><i class="fas fa-envelope"></i></a>
@@ -412,21 +295,50 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
         function openNav() { document.getElementById("mySidebar").style.width = "260px"; }
         function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
 
+        let currentCategory = 'all';
+
         function filterCards() {
             let input = document.getElementById('searchInput').value.toLowerCase();
             let cards = document.getElementsByClassName('card');
+            
             for (let i = 0; i < cards.length; i++) {
                 let cardText = cards[i].innerText.toLowerCase();
-                cards[i].style.display = cardText.includes(input) ? "block" : "none";
+                let cardCat = cards[i].getAttribute('data-category');
+                
+                let matchesSearch = cardText.includes(input);
+                let matchesCategory = (currentCategory === 'all' || cardCat === currentCategory);
+
+                cards[i].style.display = (matchesSearch && matchesCategory) ? "block" : "none";
             }
         }
 
+        function filterByCategory(category, btn) {
+            currentCategory = category;
+            let buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('searchInput').value = '';
+            filterCards();
+        }
+
+        // Kopyalama ve Buton Efekti
         function copyCode(btn) {
             let codeText = btn.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
+                // Toast Göster
                 let toast = document.getElementById("toast");
                 toast.className = "show";
                 setTimeout(() => { toast.className = ""; }, 2000);
+
+                // Buton Rengini Değiştir
+                btn.classList.add("copied");
+                let originalText = btn.innerText;
+                btn.innerText = "Kopyalandı!";
+                
+                setTimeout(() => {
+                    btn.classList.remove("copied");
+                    btn.innerText = originalText;
+                }, 2000);
             });
         }
 
@@ -442,9 +354,15 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
             }
         }
 
+        // Okuma Çubuğu ve Yukarı Çık Butonu
         window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+
             let btn = document.getElementById("scrollTopBtn");
-            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+            if (winScroll > 200) {
                 btn.style.display = "block";
             } else {
                 btn.style.display = "none";
