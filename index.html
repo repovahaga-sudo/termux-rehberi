@@ -113,7 +113,6 @@
         }
         .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
-        /* YENİ: Canlı Terminal */
         .live-terminal {
             background-color: #000; border: 1px solid var(--primary-color); border-radius: 8px;
             margin-bottom: 20px; box-shadow: 0 0 15px var(--glow-color); overflow: hidden;
@@ -242,20 +241,18 @@
     <div class="light-beam"></div>
     <div id="progress-bar"></div>
 
-    <!-- SOL MENÜ -->
+    <!-- SOL MENÜ (Ağ ve Sızma Kaldırıldı) -->
     <div id="mySidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
         <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
         <a href="#temel-linux" onclick="closeNav()">🐧 Temel Linux Komutları</a>
         <a href="#python" onclick="closeNav()">🐍 Python Rehberi</a>
         <a href="#programlama" onclick="closeNav()">💻 Programlama Dilleri</a>
-        <a href="#ag" onclick="closeNav()">🛡️ Ağ ve Sızma Testi</a>
         <a href="#sifre" onclick="closeNav()">🔑 Şifre ve Hash Araçları</a>
         <a href="#tuneller" onclick="closeNav()">☁️ Tüneller ve Yayınlama</a>
         <a href="#kutuphaneler" onclick="closeNav()">📦 Python Kütüphaneleri</a>
         <a href="#medya" onclick="closeNav()">🎬 Medya ve Dosya Araçları</a>
         <a href="#web" onclick="closeNav()">🌍 Web Geliştirme</a>
-        <!-- YENİ KATEGORİLER -->
         <a href="#java" onclick="closeNav()">☕ Java & Android</a>
         <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
     </div>
@@ -269,7 +266,7 @@
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
 
-    <!-- YENİ: Canlı Çalışan Terminal -->
+    <!-- Canlı Çalışan Terminal -->
     <div class="live-terminal">
         <div class="live-terminal-header">
             <div class="dot red"></div>
@@ -289,12 +286,11 @@
     
     <button class="random-btn" onclick="randomCommand()"><i class="fas fa-dice"></i> Rastgele Komut Getir</button>
 
-    <!-- FİLTRE BUTONLARI -->
+    <!-- FİLTRE BUTONLARI (Ağ ve Sızma Kaldırıldı) -->
     <div class="filter-buttons" id="filterContainer">
         <button class="filter-btn active" onclick="filterByCategory('all', this)"><i class="fas fa-list"></i> Tümü</button>
         <button class="filter-btn" onclick="filterByCategory('kurulum', this)"><i class="fas fa-download"></i> Kurulum</button>
         <button class="filter-btn" onclick="filterByCategory('python', this)"><i class="fab fa-python"></i> Python</button>
-        <button class="filter-btn" onclick="filterByCategory('ag', this)"><i class="fas fa-shield-alt"></i> Sızma</button>
         <button class="filter-btn" onclick="filterByCategory('web', this)"><i class="fas fa-globe"></i> Web</button>
         <button class="filter-btn" onclick="filterByCategory('java', this)"><i class="fab fa-java"></i> Java</button>
     </div>
@@ -415,36 +411,6 @@ clang kod.c -o program</code></pre>
             </div>
         </div>
 
-        <h3 class="category-title" id="ag">🛡️ Ağ ve Sızma Testi</h3>
-        <div class="card" data-category="ag">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>📡 Nmap (Port Tarama)</h2>
-            <p>Ağdaki cihazları ve açık portları tara:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <div class="code-actions">
-                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
-                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
-                </div>
-                <pre><code class="language-bash">pkg install nmap -y
-nmap -sV 192.168.1.1</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="ag">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>🕸️ Hydra (Brute-force)</h2>
-            <p>Zayıf şifreleri test etmek için:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <div class="code-actions">
-                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
-                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
-                </div>
-                <pre><code class="language-bash">pkg install hydra -y
-hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
-            </div>
-        </div>
-
         <h3 class="category-title" id="sifre">🔑 Şifre ve Hash Araçları</h3>
         <div class="card" data-category="sifre">
             <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
@@ -538,7 +504,6 @@ npm start</code></pre>
             </div>
         </div>
 
-        <!-- YENİ KATEGORİ: JAVA & ANDROID -->
         <h3 class="category-title" id="java">☕ Java & Android</h3>
         <div class="card" data-category="java">
             <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
@@ -622,7 +587,6 @@ apktool d uygulama.apk</code></pre>
             }, 50);
         });
 
-        // YENİ: Canlı Terminal Mantığı
         function handleTerminal(event) {
             if (event.key === 'Enter') {
                 let input = event.target.value.trim();
@@ -630,12 +594,10 @@ apktool d uygulama.apk</code></pre>
                 
                 if (input === '') return;
                 
-                // Kullanıcının yazdığını göster
                 let userDiv = document.createElement('div');
                 userDiv.innerHTML = `<span style="color: #fff;">$</span> ${input}`;
                 output.appendChild(userDiv);
 
-                // Cevap üret
                 let resDiv = document.createElement('div');
                 if (input === 'help') {
                     resDiv.innerHTML = "Komutlar: help, clear, date, whoami, hack, sudo";
@@ -711,7 +673,6 @@ apktool d uygulama.apk</code></pre>
         }
 
         function copyCode(btn) {
-            // Butonun kardeşi olan pre elementini bul
             let codeText = btn.parentElement.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
                 showToast("Kopyalandı!");
@@ -727,7 +688,6 @@ apktool d uygulama.apk</code></pre>
             });
         }
 
-        // YENİ: Kodu İndirme
         function downloadCode(btn) {
             let codeText = btn.parentElement.nextElementSibling.innerText;
             let blob = new Blob([codeText], { type: 'text/plain' });
@@ -833,4 +793,4 @@ apktool d uygulama.apk</code></pre>
         };
     </script>
 </body>
-                                                </html>
+</html>
