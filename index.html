@@ -48,6 +48,25 @@
             overflow-x: hidden;
         }
 
+        /* YENİ: Açılış Işık Huzmesi */
+        .light-beam {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 0%, var(--glow-color) 0%, transparent 60%);
+            opacity: 0;
+            z-index: -1;
+            animation: beamAnim 2s ease-out forwards;
+        }
+        @keyframes beamAnim {
+            0% { opacity: 0; height: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; height: 100vh; }
+        }
+
         .cursor-trail {
             position: fixed; width: 10px; height: 10px; background-color: var(--primary-color);
             border-radius: 50%; pointer-events: none; z-index: 9999;
@@ -119,7 +138,7 @@
         .filter-btn {
             background-color: var(--surface-color); border: 1px solid var(--border-color);
             color: var(--text-color); padding: 8px 15px; border-radius: 20px;
-            cursor: pointer; font-size: 13px; transition: 0.2s;
+            cursor: pointer; font-size: 13px; transition: 0.2s; display: flex; align-items: center; gap: 5px;
         }
         .filter-btn:hover, .filter-btn.active {
             background-color: var(--primary-color); color: var(--bg-color); border-color: var(--primary-color);
@@ -190,13 +209,34 @@
         }
         #scrollTopBtn:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--glow-color); }
 
+        /* YENİ: Gelişmiş Toast Bildirimi (Sağ Üstten Kayan) */
         #toast {
-            visibility: hidden; min-width: 250px; background-color: var(--primary-color); color: #000;
-            text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 1002;
-            left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 16px; font-weight: bold;
-            opacity: 0; transition: opacity 0.3s, bottom 0.3s;
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--surface-color);
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1002;
+            right: 20px;
+            top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 10px var(--glow-color);
+            opacity: 0;
+            transform: translateX(150%);
+            transition: opacity 0.3s, transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(0);
+        }
 
         .visitor-counter { text-align: center; margin-top: 40px; padding: 15px; font-size: 14px; opacity: 0.6; border-top: 1px solid var(--border-color); }
         .social-links { display: flex; gap: 15px; margin-top: 15px; font-size: 24px; }
@@ -205,6 +245,9 @@
     </style>
 </head>
 <body>
+
+    <!-- Açılış Işık Huzmesi -->
+    <div class="light-beam"></div>
 
     <div id="progress-bar"></div>
 
@@ -239,12 +282,13 @@
     
     <button class="random-btn" onclick="randomCommand()"><i class="fas fa-dice"></i> Rastgele Komut Getir</button>
 
+    <!-- YENİ: İkonlu Filtre Butonları -->
     <div class="filter-buttons" id="filterContainer">
-        <button class="filter-btn active" onclick="filterByCategory('all', this)">Tümü</button>
-        <button class="filter-btn" onclick="filterByCategory('kurulum', this)">Kurulum</button>
-        <button class="filter-btn" onclick="filterByCategory('python', this)">Python</button>
-        <button class="filter-btn" onclick="filterByCategory('ag', this)">Sızma Testi</button>
-        <button class="filter-btn" onclick="filterByCategory('web', this)">Web</button>
+        <button class="filter-btn active" onclick="filterByCategory('all', this)"><i class="fas fa-list"></i> Tümü</button>
+        <button class="filter-btn" onclick="filterByCategory('kurulum', this)"><i class="fas fa-download"></i> Kurulum</button>
+        <button class="filter-btn" onclick="filterByCategory('python', this)"><i class="fab fa-python"></i> Python</button>
+        <button class="filter-btn" onclick="filterByCategory('ag', this)"><i class="fas fa-shield-alt"></i> Sızma Testi</button>
+        <button class="filter-btn" onclick="filterByCategory('web', this)"><i class="fas fa-globe"></i> Web</button>
     </div>
 
     <div id="cardContainer">
@@ -544,7 +588,9 @@ live-server</code></pre>
     </div>
 
     <button onclick="scrollToTop()" id="scrollTopBtn" title="Yukarı Çık"><i class="fas fa-arrow-up"></i></button>
-    <div id="toast">Kopyalandı!</div>
+    
+    <!-- Yeni Toast Bildirimi -->
+    <div id="toast"><i class="fas fa-check-circle"></i> <span id="toast-text">Kopyalandı!</span></div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
     <script>
@@ -593,17 +639,34 @@ live-server</code></pre>
             filterCards();
         }
 
+        function showToast(message, isFavorite = false) {
+            let toast = document.getElementById("toast");
+            let toastText = document.getElementById("toast-text");
+            toastText.innerText = message;
+            
+            if(isFavorite) {
+                toast.style.borderLeftColor = "var(--favorite-color)";
+                toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.5), 0 0 10px var(--favorite-color)";
+                toast.querySelector('i').className = "fas fa-star";
+                toast.querySelector('i').style.color = "var(--favorite-color)";
+            } else {
+                toast.style.borderLeftColor = "var(--primary-color)";
+                toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.5), 0 0 10px var(--glow-color)";
+                toast.querySelector('i').className = "fas fa-check-circle";
+                toast.querySelector('i').style.color = "var(--primary-color)";
+            }
+
+            toast.className = "show";
+            setTimeout(() => { toast.className = ""; }, 3000);
+        }
+
         function copyCode(btn) {
             let codeText = btn.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
-                let toast = document.getElementById("toast");
-                toast.className = "show";
-                setTimeout(() => { toast.className = ""; }, 2000);
-
+                showToast("Kopyalandı!");
                 btn.classList.add("copied");
                 let originalText = btn.innerText;
                 btn.innerText = "Kopyalandı!";
-                
                 setTimeout(() => {
                     btn.classList.remove("copied");
                     btn.innerText = originalText;
@@ -674,24 +737,10 @@ live-server</code></pre>
             
             if (btn.classList.contains('active')) {
                 localStorage.setItem(btn.parentElement.querySelector('h2').innerText, 'favorited');
-                let toast = document.getElementById("toast");
-                toast.innerText = "Favorilere Eklendi! ⭐";
-                toast.style.backgroundColor = "var(--favorite-color)";
-                toast.className = "show";
-                setTimeout(() => { 
-                    toast.className = ""; 
-                    toast.innerText = "Kopyalandı!";
-                    toast.style.backgroundColor = "var(--primary-color)";
-                }, 2000);
+                showToast("Favorilere Eklendi! ⭐", true);
             } else {
                 localStorage.removeItem(btn.parentElement.querySelector('h2').innerText);
-                let toast = document.getElementById("toast");
-                toast.innerText = "Favorilerden Çıkarıldı";
-                toast.className = "show";
-                setTimeout(() => { 
-                    toast.className = ""; 
-                    toast.innerText = "Kopyalandı!";
-                }, 2000);
+                showToast("Favorilerden Çıkarıldı");
             }
         }
 
@@ -718,4 +767,4 @@ live-server</code></pre>
         };
     </script>
 </body>
-</html>
+            </html>
