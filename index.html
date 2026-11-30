@@ -113,6 +113,41 @@
         }
         .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
+        /* YAPAY ZEKA ASİSTANI */
+        .ai-section {
+            margin-bottom: 30px; background-color: var(--surface-color); border-radius: 8px;
+            padding: 20px; border: 1px solid var(--primary-color); box-shadow: 0 0 15px var(--glow-color);
+        }
+        .ai-section h3 { margin-top: 0; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .ai-chat-box {
+            height: 250px; overflow-y: auto; background-color: var(--bg-color);
+            border: 1px solid var(--border-color); border-radius: 5px; padding: 15px;
+            margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .ai-message {
+            max-width: 80%; padding: 10px 15px; border-radius: 8px; font-size: 14px; line-height: 1.4;
+        }
+        .ai-message.user {
+            align-self: flex-end; background-color: var(--primary-color); color: var(--bg-color);
+            border-bottom-right-radius: 0;
+        }
+        .ai-message.bot {
+            align-self: flex-start; background-color: var(--surface-color); color: var(--text-color);
+            border: 1px solid var(--border-color); border-bottom-left-radius: 0;
+        }
+        .ai-input-container { display: flex; gap: 10px; }
+        .ai-input {
+            flex: 1; padding: 12px; background-color: var(--bg-color); border: 1px solid var(--border-color);
+            border-radius: 5px; color: var(--text-color); font-family: inherit; font-size: 14px; outline: none;
+        }
+        .ai-input:focus { border-color: var(--primary-color); }
+        .ai-send-btn {
+            background-color: var(--primary-color); color: var(--bg-color); border: none;
+            padding: 12px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        .ai-send-btn:hover { opacity: 0.8; transform: scale(1.05); }
+        .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
         .live-terminal {
             background-color: #000; border: 1px solid var(--primary-color); border-radius: 8px;
             margin-bottom: 20px; box-shadow: 0 0 15px var(--glow-color); overflow: hidden;
@@ -128,7 +163,7 @@
         .live-terminal-header span { color: #888; font-size: 12px; margin-left: 10px; font-family: monospace; }
         
         .live-terminal-body {
-            padding: 15px; height: 150px; overflow-y: auto;
+            padding: 15px; height: 120px; overflow-y: auto;
             font-family: 'Courier New', Courier, monospace; font-size: 14px; color: var(--primary-color);
         }
         .live-terminal-body div { margin-bottom: 5px; }
@@ -242,60 +277,31 @@
         .social-links a { color: var(--text-color); transition: 0.3s; }
         .social-links a:hover { color: var(--primary-color); transform: scale(1.2); }
 
-        /* YENİ: Ziyaretçi Defteri Stilleri */
         .comment-section {
-            margin-top: 40px;
-            background-color: var(--surface-color);
-            border-radius: 8px;
-            padding: 20px;
-            border: 1px solid var(--border-color);
+            margin-top: 40px; background-color: var(--surface-color); border-radius: 8px;
+            padding: 20px; border: 1px solid var(--border-color);
         }
-        .comment-section h3 {
-            margin-top: 0;
-            color: var(--primary-color);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-        }
+        .comment-section h3 { margin-top: 0; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
         .comment-input, .comment-textarea {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            background-color: var(--bg-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-            border-radius: 5px;
-            font-family: inherit;
-            box-sizing: border-box;
+            width: 100%; padding: 10px; margin-bottom: 10px; background-color: var(--bg-color);
+            border: 1px solid var(--border-color); color: var(--text-color); border-radius: 5px;
+            font-family: inherit; box-sizing: border-box;
         }
         .comment-textarea { resize: vertical; height: 80px; }
         .comment-submit-btn {
-            background-color: var(--primary-color);
-            color: var(--bg-color);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
+            background-color: var(--primary-color); color: var(--bg-color); border: none;
+            padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%;
         }
         .comment-submit-btn:hover { opacity: 0.8; }
-        
         .comment-list { margin-top: 20px; }
         .single-comment {
-            background-color: var(--bg-color);
-            border-left: 3px solid var(--primary-color);
-            padding: 10px 15px;
-            margin-bottom: 10px;
-            border-radius: 4px;
-            position: relative;
+            background-color: var(--bg-color); border-left: 3px solid var(--primary-color);
+            padding: 10px 15px; margin-bottom: 10px; border-radius: 4px; position: relative;
         }
         .single-comment strong { color: var(--heading-color); font-size: 14px; }
         .single-comment small { color: #888; font-size: 11px; margin-left: 10px; }
         .single-comment p { margin: 5px 0 0 0; font-size: 14px; }
-        .delete-comment {
-            position: absolute; top: 10px; right: 10px;
-            background: transparent; border: none; color: #ff5f56; cursor: pointer;
-        }
+        .delete-comment { position: absolute; top: 10px; right: 10px; background: transparent; border: none; color: #ff5f56; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -305,6 +311,7 @@
 
     <div id="mySidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="#yapayzeka" onclick="closeNav()">🤖 Yapay Zeka</a>
         <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
         <a href="#temel-linux" onclick="closeNav()">🐧 Temel Linux Komutları</a>
         <a href="#python" onclick="closeNav()">🐍 Python Rehberi</a>
@@ -327,6 +334,22 @@
         <div id="live-datetime">Tarih Yükleniyor...</div>
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
+
+    <!-- YENİ: YAPAY ZEKA ASİSTANI -->
+    <h3 class="category-title" id="yapayzeka">🤖 Yapay Zeka Asistanı</h3>
+    <div class="ai-section">
+        <h3><i class="fas fa-robot"></i> Nova AI</h3>
+        <p style="font-size: 13px; opacity: 0.8; margin-top: -10px; margin-bottom: 15px;">Termux, kodlama veya siber güvenlik hakkında merak ettiklerini sor!</p>
+        
+        <div class="ai-chat-box" id="aiChatBox">
+            <div class="ai-message bot">Merhaba! Ben Nova. Sana nasıl yardımcı olabilirim?</div>
+        </div>
+        
+        <div class="ai-input-container">
+            <input type="text" id="aiInput" class="ai-input" placeholder="Bir soru yazın..." onkeydown="handleAiKey(event)">
+            <button class="ai-send-btn" id="aiSendBtn" onclick="sendAiMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
 
     <div class="live-terminal">
         <div class="live-terminal-header">
@@ -610,7 +633,6 @@ apktool d uygulama.apk</code></pre>
             </div>
         </div>
 
-        <!-- YENİ: ZİYARETÇİ DEFTERİ -->
         <h3 class="category-title" id="ziyaretci">📝 Ziyaretçi Defteri</h3>
         <div class="comment-section">
             <h3>Görüşlerinizi Bırakın</h3>
@@ -662,6 +684,53 @@ apktool d uygulama.apk</code></pre>
             }, 50);
         });
 
+        // --- YAPAY ZEKA MANTIĞI ---
+        function handleAiKey(event) {
+            if (event.key === 'Enter') {
+                sendAiMessage();
+            }
+        }
+
+        async function sendAiMessage() {
+            let input = document.getElementById('aiInput');
+            let message = input.value.trim();
+            if (message === '') return;
+
+            let chatBox = document.getElementById('aiChatBox');
+            let sendBtn = document.getElementById('aiSendBtn');
+
+            // Kullanıcı mesajını ekrana yaz
+            chatBox.innerHTML += `<div class="ai-message user">${message}</div>`;
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Bekleme animasyonu
+            let loadingId = 'loading-' + Date.now();
+            chatBox.innerHTML += `<div class="ai-message bot" id="${loadingId}"><i class="fas fa-spinner fa-spin"></i> Düşünüyor...</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            sendBtn.disabled = true;
+
+            try {
+                // Pollinations AI Ücretsiz API
+                let response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(message)}?system=Senin%20ad%C4%B1n%20Nova.%20Termux,%20kodlama%20ve%20siber%20g%C3%BCvenlik%20konusunda%20uzman%20bir%20yapay%20zekas%C4%B1n.%20K%C4%B1sa,%20net%20ve%20T%C3%BCrk%C3%A7e%20cevaplar%20ver.`);
+                let data = await response.text();
+                
+                // Yükleniyor yazısını sil
+                document.getElementById(loadingId).remove();
+                
+                // Cevabı ekrana yaz
+                chatBox.innerHTML += `<div class="ai-message bot">${data}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            } catch (error) {
+                document.getElementById(loadingId).remove();
+                chatBox.innerHTML += `<div class="ai-message bot" style="color: #ff5f56;">Bağlantı hatası! İnternetini kontrol et.</div>`;
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        // --- TERMINAL MANTIĞI ---
         function handleTerminal(event) {
             if (event.key === 'Enter') {
                 let input = event.target.value.trim();
@@ -851,7 +920,6 @@ apktool d uygulama.apk</code></pre>
             }
         }
 
-        // YENİ: Ziyaretçi Defteri Fonksiyonları
         function addComment() {
             let name = document.getElementById('commentName').value.trim();
             let text = document.getElementById('commentText').value.trim();
@@ -891,7 +959,6 @@ apktool d uygulama.apk</code></pre>
             list.innerHTML = '';
             let comments = JSON.parse(localStorage.getItem('site_comments') || '[]');
             
-            // En son yorum en üstte olacak şekilde ters çevir
             comments.reverse().forEach(c => {
                 let div = document.createElement('div');
                 div.className = 'single-comment';
@@ -918,7 +985,7 @@ apktool d uygulama.apk</code></pre>
                 }
             });
 
-            renderComments(); // Yorumları yükle
+            renderComments();
 
             fetch('https://api.countapi.xyz/hit/repovahaga-sudo-termux/visits')
                 .then(res => res.json()).then(data => {
@@ -929,4 +996,4 @@ apktool d uygulama.apk</code></pre>
         };
     </script>
 </body>
-                                                                                                  </html>
+</html>
