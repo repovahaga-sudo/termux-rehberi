@@ -3,14 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Search Console Doğrulama Kodu -->
     <meta name="google-site-verification" content="kD-b3Lq0dRbz7_Tvbjw4mCEjlbKhxVYOnUK_kaq6888" />
-    
     <title>Termux Kütüphanesi | Nono</title>
-    
-    <!-- Sekme Simgesi (Favicon) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
     
@@ -24,6 +19,7 @@
             --border-color: #30363d;
             --heading-color: #ffffff;
             --glow-color: rgba(0, 255, 204, 0.4);
+            --favorite-color: #ffd700;
         }
 
         body.light-mode {
@@ -52,14 +48,12 @@
             overflow-x: hidden;
         }
 
-        /* Neon Fare İzi (Mouse Trail) */
         .cursor-trail {
             position: fixed; width: 10px; height: 10px; background-color: var(--primary-color);
             border-radius: 50%; pointer-events: none; z-index: 9999;
             box-shadow: 0 0 10px var(--primary-color); transition: transform 0.1s ease-out, opacity 0.5s ease-out; opacity: 0.8;
         }
 
-        /* OKUMA ÇUBUĞU */
         #progress-bar {
             position: fixed; top: 0; left: 0; height: 4px; background: var(--primary-color);
             width: 0%; z-index: 9998; box-shadow: 0 0 10px var(--glow-color); transition: width 0.1s;
@@ -95,7 +89,6 @@
             100% { text-shadow: 0 0 5px var(--glow-color); }
         }
         
-        /* YENİ: Canlı Saat ve Tarih */
         #live-datetime {
             font-size: 14px; color: var(--primary-color); margin-bottom: 10px;
             font-family: 'Courier New', Courier, monospace; font-weight: bold; letter-spacing: 1px;
@@ -108,12 +101,32 @@
         }
         .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
-        .search-box {
-            width: 100%; padding: 15px; margin-bottom: 15px; background-color: var(--surface-color);
-            border: 2px solid var(--border-color); border-radius: 8px; color: var(--text-color);
-            font-size: 16px; box-sizing: border-box; transition: 0.3s;
+        /* YENİ: Terminal Arama Kutusu */
+        .terminal-box {
+            background-color: #000;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px var(--glow-color);
         }
-        .search-box:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 10px var(--glow-color); }
+        .terminal-box span {
+            color: var(--primary-color);
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .terminal-box input {
+            background: transparent;
+            border: none;
+            color: var(--primary-color);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+        }
 
         .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
         .filter-btn {
@@ -124,6 +137,16 @@
         .filter-btn:hover, .filter-btn.active {
             background-color: var(--primary-color); color: var(--bg-color); border-color: var(--primary-color);
         }
+        
+        /* YENİ: Rastgele Komut Butonu */
+        .random-btn {
+            background-color: var(--primary-color); color: var(--bg-color);
+            border: none; padding: 10px 20px; border-radius: 20px;
+            font-weight: bold; cursor: pointer; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px; font-size: 14px;
+            box-shadow: 0 0 10px var(--glow-color); transition: 0.3s;
+        }
+        .random-btn:hover { transform: scale(1.05); }
 
         .category-title {
             color: var(--text-color); opacity: 0.7; margin-top: 40px; margin-bottom: 15px;
@@ -133,13 +156,23 @@
         .card {
             background-color: var(--surface-color); border-radius: 8px; padding: 20px; margin-bottom: 15px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 4px solid var(--primary-color);
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s; position: relative;
         }
         .card:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 8px 15px rgba(0,0,0,0.2), 0 0 10px var(--glow-color); }
-        h2 { margin-top: 0; color: var(--heading-color); font-size: 18px; }
+        h2 { margin-top: 0; color: var(--heading-color); font-size: 18px; padding-right: 30px;}
+        
+        /* YENİ: Favori Butonu */
+        .fav-btn {
+            position: absolute; top: 15px; right: 15px;
+            background: transparent; border: none;
+            color: var(--border-color); font-size: 20px; cursor: pointer;
+            transition: 0.3s;
+        }
+        .fav-btn:hover { transform: scale(1.2); }
+        .fav-btn.active { color: var(--favorite-color); text-shadow: 0 0 10px var(--favorite-color); }
 
         .code-container {
-            position: relative; background-color: var(--code-bg); padding: 35px 15px 15px 45px; /* Sol tarafa satır numaraları için boşluk */
+            position: relative; background-color: var(--code-bg); padding: 35px 15px 15px 45px;
             padding-right: 90px; border-radius: 6px; overflow-x: auto; margin-top: 10px;
             border: 1px solid var(--border-color);
         }
@@ -148,13 +181,10 @@
             color: var(--text-color); font-size: 11px; padding: 2px 8px;
             border-bottom-right-radius: 6px; font-weight: bold; letter-spacing: 1px; z-index: 10;
         }
-        
-        /* YENİ: Satır Numarası Çizgisi */
         .code-container::before {
             content: ""; position: absolute; top: 0; bottom: 0; left: 35px;
             border-left: 1px solid var(--border-color); opacity: 0.5;
         }
-        
         .code-container pre { margin: 0; padding: 0; z-index: 5; position: relative;}
         .code-container code { font-family: 'Courier New', Courier, monospace; font-size: 14px; }
         .hljs { background: transparent !important; padding: 0 !important; }
@@ -165,10 +195,7 @@
             cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s; z-index: 10;
         }
         .copy-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
-        
-        .copy-btn.copied {
-            background-color: #238636 !important; color: white !important; border-color: #238636 !important;
-        }
+        .copy-btn.copied { background-color: #238636 !important; color: white !important; border-color: #238636 !important; }
 
         #scrollTopBtn {
             display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99;
@@ -220,7 +247,14 @@
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
 
-    <input type="text" id="searchInput" class="search-box" placeholder="Aradığın komutu yaz (örn: nmap, git, python)..." onkeyup="filterCards()">
+    <!-- YENİ: Terminal Arama -->
+    <div class="terminal-box">
+        <span>root@nono:~#</span>
+        <input type="text" id="searchInput" placeholder="Komut ara..." onkeyup="filterCards()">
+    </div>
+    
+    <!-- YENİ: Rastgele Komut Butonu -->
+    <button class="random-btn" onclick="randomCommand()"><i class="fas fa-dice"></i> Rastgele Komut Getir</button>
 
     <div class="filter-buttons" id="filterContainer">
         <button class="filter-btn active" onclick="filterByCategory('all', this)">Tümü</button>
@@ -234,11 +268,13 @@
         
         <h3 class="category-title" id="kurulum">📥 Termux Kurulumu</h3>
         <div class="card" data-category="kurulum">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>📱 Termux Nereden İndirilir?</h2>
             <p>Termux'u Google Play'den indirmeyin. F-Droid kullanın:</p>
             <p>🔗 <a href="https://f-droid.org/packages/com.termux/" target="_blank" style="color: var(--primary-color);">F-Droid Termux İndirme Linki</a></p>
         </div>
         <div class="card" data-category="kurulum">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>⚙️ İlk Kurulum</h2>
             <p>Depolama izni ve paket güncellemesi:</p>
             <div class="code-container">
@@ -251,6 +287,7 @@ pkg update -y && pkg upgrade -y</code></pre>
 
         <h3 class="category-title" id="temel-linux">🐧 Temel Linux Komutları</h3>
         <div class="card" data-category="kurulum">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>📂 Dosya İşlemleri</h2>
             <p>Klasör ve dosya yönetimi:</p>
             <div class="code-container">
@@ -265,6 +302,7 @@ rm -rf klasor # Sil</code></pre>
 
         <h3 class="category-title" id="python">🐍 Python Rehberi</h3>
         <div class="card" data-category="python">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🐍 Kurulum ve Çalıştırma</h2>
             <p>Python'u kur ve ilk kodunu çalıştır:</p>
             <div class="code-container">
@@ -278,6 +316,7 @@ python test.py # Çalıştır</code></pre>
 
         <h3 class="category-title" id="programlama">💻 Programlama Dilleri</h3>
         <div class="card" data-category="programlama">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🟢 Node.js (LTS)</h2>
             <p>JavaScript çalışma ortamı:</p>
             <div class="code-container">
@@ -287,6 +326,7 @@ python test.py # Çalıştır</code></pre>
             </div>
         </div>
         <div class="card" data-category="programlama">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>☕ OpenJDK 17</h2>
             <p>Java uygulamaları için:</p>
             <div class="code-container">
@@ -298,6 +338,7 @@ python test.py # Çalıştır</code></pre>
 
         <h3 class="category-title" id="ag">🛡️ Ağ ve Sızma Testi</h3>
         <div class="card" data-category="ag">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>📡 Nmap (Port Tarama)</h2>
             <p>Ağdaki cihazları ve açık portları tara:</p>
             <div class="code-container">
@@ -308,6 +349,7 @@ nmap -sV 192.168.1.1</code></pre>
             </div>
         </div>
         <div class="card" data-category="ag">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🕸️ Hydra (Brute-force)</h2>
             <p>Zayıf şifreleri test etmek için:</p>
             <div class="code-container">
@@ -320,6 +362,7 @@ hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
 
         <h3 class="category-title" id="sifre">🔑 Şifre ve Hash Araçları</h3>
         <div class="card" data-category="sifre">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🔓 John The Ripper</h2>
             <p>Şifre hash'lerini kırma aracı:</p>
             <div class="code-container">
@@ -332,6 +375,7 @@ john --wordlist=sifreler.txt hash.txt</code></pre>
 
         <h3 class="category-title" id="tuneller">☁️ Tüneller ve Yayınlama</h3>
         <div class="card" data-category="tuneller">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>☁️ Cloudflared</h2>
             <p>Localhost'u internete aç:</p>
             <div class="code-container">
@@ -344,6 +388,7 @@ cloudflared tunnel --url http://localhost:8080</code></pre>
 
         <h3 class="category-title" id="kutuphaneler">📦 Python Kütüphaneleri</h3>
         <div class="card" data-category="kutuphaneler">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🌐 Requests</h2>
             <p>Web istekleri:</p>
             <div class="code-container">
@@ -353,6 +398,7 @@ cloudflared tunnel --url http://localhost:8080</code></pre>
             </div>
         </div>
         <div class="card" data-category="kutuphaneler">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>📊 Pandas</h2>
             <p>Veri analizi:</p>
             <div class="code-container">
@@ -364,6 +410,7 @@ cloudflared tunnel --url http://localhost:8080</code></pre>
 
         <h3 class="category-title" id="medya">🎬 Medya ve Dosya Araçları</h3>
         <div class="card" data-category="medya">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🎬 FFmpeg</h2>
             <p>Video ve ses dönüştürme:</p>
             <div class="code-container">
@@ -376,6 +423,7 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
 
         <h3 class="category-title" id="web">🌍 Web Geliştirme</h3>
         <div class="card" data-category="web">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🚀 Yerel Sunucu Başlatma</h2>
             <p>Bulunduğun klasörde hızlıca bir web sunucusu başlat:</p>
             <div class="code-container">
@@ -385,6 +433,7 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
             </div>
         </div>
         <div class="card" data-category="web">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🌐 Curl ile Web İsteği</h2>
             <p>Terminalden bir siteye istek at ve yanıtı gör:</p>
             <div class="code-container">
@@ -395,6 +444,7 @@ curl -I https://google.com</code></pre>
             </div>
         </div>
         <div class="card" data-category="web">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>⚛️ React Projesi Başlatma</h2>
             <p>Modern bir frontend projesi oluşturmak için:</p>
             <div class="code-container">
@@ -406,6 +456,7 @@ npm start</code></pre>
             </div>
         </div>
         <div class="card" data-category="web">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🟢 Node.js Sunucu Kurulumu</h2>
             <p>Express.js ile hızlıca bir backend sunucusu başlat:</p>
             <div class="code-container">
@@ -417,6 +468,7 @@ nano server.js</code></pre>
             </div>
         </div>
         <div class="card" data-category="web">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>📦 HTML Sayfasını İndirme</h2>
             <p>Bir web sitesinin kaynak kodlarını (HTML) çek:</p>
             <div class="code-container">
@@ -426,6 +478,7 @@ nano server.js</code></pre>
             </div>
         </div>
         <div class="card" data-category="web">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
             <h2>🛠️ Canlı Yeniden Yükleme (Live Server)</h2>
             <p>HTML/CSS kodlarını yazarken tarayıcıyı otomatik yenile:</p>
             <div class="code-container">
@@ -551,7 +604,6 @@ live-server</code></pre>
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
-        // YENİ: Canlı Saat ve Karşılama
         function updateDateTime() {
             const now = new Date();
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
@@ -560,11 +612,75 @@ live-server</code></pre>
         setInterval(updateDateTime, 1000);
         updateDateTime();
 
+        // YENİ: Rastgele Komut Getirme
+        function randomCommand() {
+            let cards = document.querySelectorAll('.card');
+            // Hakkımda kartını es geçelim
+            let validCards = Array.from(cards).filter(c => !c.innerText.includes('Nono') || !c.innerText.includes('repovahaga@gmail.com'));
+            
+            if(validCards.length > 0) {
+                let randomCard = validCards[Math.floor(Math.random() * validCards.length)];
+                
+                // Filtreyi sıfırla ki kart görünsün
+                currentCategory = 'all';
+                document.getElementById('searchInput').value = '';
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                document.querySelector('.filter-btn').classList.add('active');
+                filterCards();
+
+                // Karta kaydır
+                randomCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Kısa bir süreliğine parlama efekti ver
+                randomCard.style.boxShadow = "0 0 30px var(--primary-color)";
+                setTimeout(() => { randomCard.style.boxShadow = "0 4px 6px rgba(0,0,0,0.1)"; }, 2000);
+            }
+        }
+
+        // YENİ: Favorilere Ekleme (LocalStorage)
+        function toggleFavorite(btn) {
+            btn.classList.toggle('active');
+            
+            if (btn.classList.contains('active')) {
+                // Favoriye eklendi
+                localStorage.setItem(btn.parentElement.querySelector('h2').innerText, 'favorited');
+                let toast = document.getElementById("toast");
+                toast.innerText = "Favorilere Eklendi! ⭐";
+                toast.style.backgroundColor = "var(--favorite-color)";
+                toast.className = "show";
+                setTimeout(() => { 
+                    toast.className = ""; 
+                    toast.innerText = "Kopyalandı!";
+                    toast.style.backgroundColor = "var(--primary-color)";
+                }, 2000);
+            } else {
+                // Favoriden çıkarıldı
+                localStorage.removeItem(btn.parentElement.querySelector('h2').innerText);
+                let toast = document.getElementById("toast");
+                toast.innerText = "Favorilerden Çıkarıldı";
+                toast.className = "show";
+                setTimeout(() => { 
+                    toast.className = ""; 
+                    toast.innerText = "Kopyalandı!";
+                }, 2000);
+            }
+        }
+
         window.onload = function() {
             if(localStorage.getItem("theme") === "light") {
                 document.body.classList.add("light-mode");
                 document.getElementById("themeIcon").querySelector("i").className = "fas fa-sun";
             }
+            
+            // Favorileri geri yükle
+            let cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                let title = card.querySelector('h2').innerText;
+                if(localStorage.getItem(title) === 'favorited') {
+                    card.querySelector('.fav-btn').classList.add('active');
+                }
+            });
+
             fetch('https://api.countapi.xyz/hit/repovahaga-sudo-termux/visits')
                 .then(res => res.json()).then(data => {
                     document.getElementById('hit-counter').innerText = data.value;
@@ -574,4 +690,4 @@ live-server</code></pre>
         };
     </script>
 </body>
-</html>
+    </html>
