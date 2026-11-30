@@ -101,31 +101,18 @@
         }
         .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
-        /* YENİ: Terminal Arama Kutusu */
         .terminal-box {
-            background-color: #000;
-            border: 1px solid var(--primary-color);
-            border-radius: 8px;
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
+            background-color: #000; border: 1px solid var(--primary-color); border-radius: 8px;
+            padding: 10px; display: flex; align-items: center; margin-bottom: 15px;
             box-shadow: 0 0 10px var(--glow-color);
         }
         .terminal-box span {
-            color: var(--primary-color);
-            font-family: 'Courier New', Courier, monospace;
-            font-weight: bold;
-            margin-right: 10px;
+            color: var(--primary-color); font-family: 'Courier New', Courier, monospace;
+            font-weight: bold; margin-right: 10px;
         }
         .terminal-box input {
-            background: transparent;
-            border: none;
-            color: var(--primary-color);
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 16px;
-            width: 100%;
-            outline: none;
+            background: transparent; border: none; color: var(--primary-color);
+            font-family: 'Courier New', Courier, monospace; font-size: 16px; width: 100%; outline: none;
         }
 
         .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
@@ -138,7 +125,6 @@
             background-color: var(--primary-color); color: var(--bg-color); border-color: var(--primary-color);
         }
         
-        /* YENİ: Rastgele Komut Butonu */
         .random-btn {
             background-color: var(--primary-color); color: var(--bg-color);
             border: none; padding: 10px 20px; border-radius: 20px;
@@ -160,8 +146,7 @@
         }
         .card:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 8px 15px rgba(0,0,0,0.2), 0 0 10px var(--glow-color); }
         h2 { margin-top: 0; color: var(--heading-color); font-size: 18px; padding-right: 30px;}
-        
-        /* YENİ: Favori Butonu */
+
         .fav-btn {
             position: absolute; top: 15px; right: 15px;
             background: transparent; border: none;
@@ -247,13 +232,11 @@
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
 
-    <!-- YENİ: Terminal Arama -->
     <div class="terminal-box">
         <span>root@nono:~#</span>
         <input type="text" id="searchInput" placeholder="Komut ara..." onkeyup="filterCards()">
     </div>
     
-    <!-- YENİ: Rastgele Komut Butonu -->
     <button class="random-btn" onclick="randomCommand()"><i class="fas fa-dice"></i> Rastgele Komut Getir</button>
 
     <div class="filter-buttons" id="filterContainer">
@@ -299,6 +282,17 @@ mkdir yeni    # Klasör oluştur
 rm -rf klasor # Sil</code></pre>
             </div>
         </div>
+        <div class="card" data-category="kurulum">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>📦 Paket Yönetimi</h2>
+            <p>Kurulu paketleri listele ve kaldır:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg list-installed
+pkg uninstall paket_adi</code></pre>
+            </div>
+        </div>
 
         <h3 class="category-title" id="python">🐍 Python Rehberi</h3>
         <div class="card" data-category="python">
@@ -311,6 +305,17 @@ rm -rf klasor # Sil</code></pre>
                 <pre><code class="language-bash">pkg install python -y
 nano test.py   # Kod yaz
 python test.py # Çalıştır</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="python">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>🐍 Sanal Ortam (Venv)</h2>
+            <p>Projeleri izole etmek için sanal ortam:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">python -m venv venv
+source venv/bin/activate</code></pre>
             </div>
         </div>
 
@@ -333,6 +338,17 @@ python test.py # Çalıştır</code></pre>
                 <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <pre><code class="language-bash">pkg install openjdk-17 -y</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="programlama">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>⚙️ C & C++</h2>
+            <p>Clang derleyicisi ve kütüphaneleri:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install clang -y
+clang kod.c -o program</code></pre>
             </div>
         </div>
 
@@ -359,6 +375,17 @@ nmap -sV 192.168.1.1</code></pre>
 hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
             </div>
         </div>
+        <div class="card" data-category="ag">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>📶 Wi-Fi Ağları</h2>
+            <p>Çevredeki Wi-Fi ağlarını listele (Root):</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install iw -y
+iw dev wlan0 scan</code></pre>
+            </div>
+        </div>
 
         <h3 class="category-title" id="sifre">🔑 Şifre ve Hash Araçları</h3>
         <div class="card" data-category="sifre">
@@ -370,6 +397,17 @@ hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <pre><code class="language-bash">pkg install john -y
 john --wordlist=sifreler.txt hash.txt</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="sifre">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>#️⃣ Hash Alma (MD5/SHA)</h2>
+            <p>Metinlerin hash değerini al:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">echo -n "sifre" | md5sum
+echo -n "sifre" | sha256sum</code></pre>
             </div>
         </div>
 
@@ -407,6 +445,16 @@ cloudflared tunnel --url http://localhost:8080</code></pre>
                 <pre><code class="language-bash">pip install pandas</code></pre>
             </div>
         </div>
+        <div class="card" data-category="kutuphaneler">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>🤖 Selenium</h2>
+            <p>Tarayıcı otomasyonu:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pip install selenium</code></pre>
+            </div>
+        </div>
 
         <h3 class="category-title" id="medya">🎬 Medya ve Dosya Araçları</h3>
         <div class="card" data-category="medya">
@@ -418,6 +466,17 @@ cloudflared tunnel --url http://localhost:8080</code></pre>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <pre><code class="language-bash">pkg install ffmpeg -y
 ffmpeg -i video.mp4 sarki.mp3</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="medya">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>🖼️ ImageMagick</h2>
+            <p>Resim formatı dönüştürme:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <pre><code class="language-bash">pkg install imagemagick -y
+convert resim.jpg resim.png</code></pre>
             </div>
         </div>
 
@@ -457,29 +516,7 @@ npm start</code></pre>
         </div>
         <div class="card" data-category="web">
             <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>🟢 Node.js Sunucu Kurulumu</h2>
-            <p>Express.js ile hızlıca bir backend sunucusu başlat:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">npm init -y
-npm install express
-nano server.js</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="web">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>📦 HTML Sayfasını İndirme</h2>
-            <p>Bir web sitesinin kaynak kodlarını (HTML) çek:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">wget https://ornek-site.com/index.html</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="web">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>🛠️ Canlı Yeniden Yükleme (Live Server)</h2>
+            <h2>🛠️ Live Server</h2>
             <p>HTML/CSS kodlarını yazarken tarayıcıyı otomatik yenile:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
@@ -612,37 +649,30 @@ live-server</code></pre>
         setInterval(updateDateTime, 1000);
         updateDateTime();
 
-        // YENİ: Rastgele Komut Getirme
         function randomCommand() {
             let cards = document.querySelectorAll('.card');
-            // Hakkımda kartını es geçelim
             let validCards = Array.from(cards).filter(c => !c.innerText.includes('Nono') || !c.innerText.includes('repovahaga@gmail.com'));
             
             if(validCards.length > 0) {
                 let randomCard = validCards[Math.floor(Math.random() * validCards.length)];
                 
-                // Filtreyi sıfırla ki kart görünsün
                 currentCategory = 'all';
                 document.getElementById('searchInput').value = '';
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                 document.querySelector('.filter-btn').classList.add('active');
                 filterCards();
 
-                // Karta kaydır
                 randomCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 
-                // Kısa bir süreliğine parlama efekti ver
                 randomCard.style.boxShadow = "0 0 30px var(--primary-color)";
                 setTimeout(() => { randomCard.style.boxShadow = "0 4px 6px rgba(0,0,0,0.1)"; }, 2000);
             }
         }
 
-        // YENİ: Favorilere Ekleme (LocalStorage)
         function toggleFavorite(btn) {
             btn.classList.toggle('active');
             
             if (btn.classList.contains('active')) {
-                // Favoriye eklendi
                 localStorage.setItem(btn.parentElement.querySelector('h2').innerText, 'favorited');
                 let toast = document.getElementById("toast");
                 toast.innerText = "Favorilere Eklendi! ⭐";
@@ -654,7 +684,6 @@ live-server</code></pre>
                     toast.style.backgroundColor = "var(--primary-color)";
                 }, 2000);
             } else {
-                // Favoriden çıkarıldı
                 localStorage.removeItem(btn.parentElement.querySelector('h2').innerText);
                 let toast = document.getElementById("toast");
                 toast.innerText = "Favorilerden Çıkarıldı";
@@ -672,7 +701,6 @@ live-server</code></pre>
                 document.getElementById("themeIcon").querySelector("i").className = "fas fa-sun";
             }
             
-            // Favorileri geri yükle
             let cards = document.querySelectorAll('.card');
             cards.forEach(card => {
                 let title = card.querySelector('h2').innerText;
@@ -690,4 +718,4 @@ live-server</code></pre>
         };
     </script>
 </body>
-    </html>
+</html>
