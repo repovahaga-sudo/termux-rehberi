@@ -54,29 +54,15 @@
 
         /* Neon Fare İzi (Mouse Trail) */
         .cursor-trail {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            background-color: var(--primary-color);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            box-shadow: 0 0 10px var(--primary-color);
-            transition: transform 0.1s ease-out, opacity 0.5s ease-out;
-            opacity: 0.8;
+            position: fixed; width: 10px; height: 10px; background-color: var(--primary-color);
+            border-radius: 50%; pointer-events: none; z-index: 9999;
+            box-shadow: 0 0 10px var(--primary-color); transition: transform 0.1s ease-out, opacity 0.5s ease-out; opacity: 0.8;
         }
 
         /* OKUMA ÇUBUĞU */
         #progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 4px;
-            background: var(--primary-color);
-            width: 0%;
-            z-index: 9998;
-            box-shadow: 0 0 10px var(--glow-color);
-            transition: width 0.1s;
+            position: fixed; top: 0; left: 0; height: 4px; background: var(--primary-color);
+            width: 0%; z-index: 9998; box-shadow: 0 0 10px var(--glow-color); transition: width 0.1s;
         }
 
         .sidebar {
@@ -102,11 +88,17 @@
             border-bottom: 1px solid var(--border-color); position: relative; margin-top: 50px;
         }
 
-        h1 { color: var(--primary-color); animation: pulse-glow 3s infinite; margin-bottom: 10px; }
+        h1 { color: var(--primary-color); animation: pulse-glow 3s infinite; margin-bottom: 5px; }
         @keyframes pulse-glow {
             0% { text-shadow: 0 0 5px var(--glow-color); }
             50% { text-shadow: 0 0 20px var(--primary-color); }
             100% { text-shadow: 0 0 5px var(--glow-color); }
+        }
+        
+        /* YENİ: Canlı Saat ve Tarih */
+        #live-datetime {
+            font-size: 14px; color: var(--primary-color); margin-bottom: 10px;
+            font-family: 'Courier New', Courier, monospace; font-weight: bold; letter-spacing: 1px;
         }
 
         .theme-btn {
@@ -147,16 +139,23 @@
         h2 { margin-top: 0; color: var(--heading-color); font-size: 18px; }
 
         .code-container {
-            position: relative; background-color: var(--code-bg); padding: 35px 15px 15px 15px;
+            position: relative; background-color: var(--code-bg); padding: 35px 15px 15px 45px; /* Sol tarafa satır numaraları için boşluk */
             padding-right: 90px; border-radius: 6px; overflow-x: auto; margin-top: 10px;
             border: 1px solid var(--border-color);
         }
         .code-lang {
             position: absolute; top: 0; left: 0; background-color: var(--border-color);
             color: var(--text-color); font-size: 11px; padding: 2px 8px;
-            border-bottom-right-radius: 6px; font-weight: bold; letter-spacing: 1px;
+            border-bottom-right-radius: 6px; font-weight: bold; letter-spacing: 1px; z-index: 10;
         }
-        .code-container pre { margin: 0; padding: 0; }
+        
+        /* YENİ: Satır Numarası Çizgisi */
+        .code-container::before {
+            content: ""; position: absolute; top: 0; bottom: 0; left: 35px;
+            border-left: 1px solid var(--border-color); opacity: 0.5;
+        }
+        
+        .code-container pre { margin: 0; padding: 0; z-index: 5; position: relative;}
         .code-container code { font-family: 'Courier New', Courier, monospace; font-size: 14px; }
         .hljs { background: transparent !important; padding: 0 !important; }
 
@@ -168,9 +167,7 @@
         .copy-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
         
         .copy-btn.copied {
-            background-color: #238636 !important;
-            color: white !important;
-            border-color: #238636 !important;
+            background-color: #238636 !important; color: white !important; border-color: #238636 !important;
         }
 
         #scrollTopBtn {
@@ -219,6 +216,7 @@
     <header>
         <button class="theme-btn" onclick="toggleTheme()" id="themeIcon"><i class="fas fa-moon"></i></button>
         <h1>💻 Termux Kütüphanesi</h1>
+        <div id="live-datetime">Tarih Yükleniyor...</div>
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
 
@@ -376,11 +374,9 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
             </div>
         </div>
 
-        <!-- ZENGİNLEŞTİRİLMİŞ WEB GELİŞTİRME KATEGORİSİ -->
         <h3 class="category-title" id="web">🌍 Web Geliştirme</h3>
-        
         <div class="card" data-category="web">
-            <h2>🚀 Yerel Sunucu Başlatma (Python)</h2>
+            <h2>🚀 Yerel Sunucu Başlatma</h2>
             <p>Bulunduğun klasörde hızlıca bir web sunucusu başlat:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
@@ -388,7 +384,6 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
                 <pre><code class="language-bash">python -m http.server 8080</code></pre>
             </div>
         </div>
-        
         <div class="card" data-category="web">
             <h2>🌐 Curl ile Web İsteği</h2>
             <p>Terminalden bir siteye istek at ve yanıtı gör:</p>
@@ -399,7 +394,6 @@ ffmpeg -i video.mp4 sarki.mp3</code></pre>
 curl -I https://google.com</code></pre>
             </div>
         </div>
-
         <div class="card" data-category="web">
             <h2>⚛️ React Projesi Başlatma</h2>
             <p>Modern bir frontend projesi oluşturmak için:</p>
@@ -411,7 +405,6 @@ cd benim-sitem
 npm start</code></pre>
             </div>
         </div>
-
         <div class="card" data-category="web">
             <h2>🟢 Node.js Sunucu Kurulumu</h2>
             <p>Express.js ile hızlıca bir backend sunucusu başlat:</p>
@@ -423,7 +416,6 @@ npm install express
 nano server.js</code></pre>
             </div>
         </div>
-
         <div class="card" data-category="web">
             <h2>📦 HTML Sayfasını İndirme</h2>
             <p>Bir web sitesinin kaynak kodlarını (HTML) çek:</p>
@@ -433,7 +425,6 @@ nano server.js</code></pre>
                 <pre><code class="language-bash">wget https://ornek-site.com/index.html</code></pre>
             </div>
         </div>
-
         <div class="card" data-category="web">
             <h2>🛠️ Canlı Yeniden Yükleme (Live Server)</h2>
             <p>HTML/CSS kodlarını yazarken tarayıcıyı otomatik yenile:</p>
@@ -560,6 +551,15 @@ live-server</code></pre>
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
+        // YENİ: Canlı Saat ve Karşılama
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('live-datetime').innerText = now.toLocaleDateString('tr-TR', options);
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
         window.onload = function() {
             if(localStorage.getItem("theme") === "light") {
                 document.body.classList.add("light-mode");
@@ -574,4 +574,4 @@ live-server</code></pre>
         };
     </script>
 </body>
-                </html>
+</html>
