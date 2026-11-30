@@ -241,7 +241,6 @@
     <div class="light-beam"></div>
     <div id="progress-bar"></div>
 
-    <!-- SOL MENÜ -->
     <div id="mySidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
         <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
@@ -738,9 +737,9 @@ apktool d uygulama.apk</code></pre>
         setInterval(updateDateTime, 1000);
         updateDateTime();
 
-        // YENİ VE DÜZELTİLMİŞ RASTGELE KOMUT FONKSİYONU
+        // GARANTİLİ ÇALIŞAN RASTGELE KOMUT FONKSİYONU
         function randomCommand() {
-            // Sadece kod içeren ve "Hakkımda" olmayan kartları seç
+            // Sadece kod içeren ve Hakkımda olmayan kartları seç
             let validCards = Array.from(document.querySelectorAll('.card')).filter(card => {
                 return card.querySelector('.code-container') !== null;
             });
