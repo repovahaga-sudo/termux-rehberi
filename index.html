@@ -17,6 +17,7 @@
             --code-bg: #010409;
             --border-color: #30363d;
             --heading-color: #ffffff;
+            --glow-color: rgba(0, 255, 204, 0.4);
         }
 
         body.light-mode {
@@ -27,6 +28,19 @@
             --code-bg: #e9ecef;
             --border-color: #d1d5da;
             --heading-color: #111111;
+            --glow-color: rgba(0, 138, 112, 0.2);
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
         }
 
         body {
@@ -101,9 +115,17 @@
             margin-top: 50px;
         }
 
+        /* Animasyonlu Başlık */
         h1 {
             color: var(--primary-color);
-            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+            animation: pulse-glow 3s infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 5px var(--glow-color); }
+            50% { text-shadow: 0 0 20px var(--primary-color); }
+            100% { text-shadow: 0 0 5px var(--glow-color); }
         }
 
         .theme-btn {
@@ -118,6 +140,11 @@
             height: 40px;
             cursor: pointer;
             font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: rotate(15deg) scale(1.1);
         }
 
         .search-box {
@@ -125,11 +152,18 @@
             padding: 15px;
             margin-bottom: 20px;
             background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
+            border: 2px solid var(--border-color);
             border-radius: 8px;
             color: var(--text-color);
             font-size: 16px;
             box-sizing: border-box;
+            transition: 0.3s;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--glow-color);
         }
 
         .category-title {
@@ -150,11 +184,12 @@
             margin-bottom: 15px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             border-left: 4px solid var(--primary-color);
-            transition: transform 0.2s;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .card:hover {
-            transform: translateY(-2px);
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2), 0 0 10px var(--glow-color);
         }
 
         h2 {
@@ -166,7 +201,7 @@
         .code-container {
             position: relative;
             background-color: var(--code-bg);
-            padding: 15px;
+            padding: 35px 15px 15px 15px; /* Üstten boşluk dil etiketi için */
             padding-right: 90px;
             border-radius: 6px;
             font-family: 'Courier New', Courier, monospace;
@@ -178,18 +213,33 @@
             white-space: pre-wrap;
         }
 
+        /* Kod Dili Etiketi */
+        .code-lang {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--border-color);
+            color: var(--text-color);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-bottom-right-radius: 6px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
         .copy-btn {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 8px;
+            right: 8px;
             background-color: transparent;
             color: var(--primary-color);
             border: 1px solid var(--primary-color);
-            padding: 6px 12px;
+            padding: 4px 10px;
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
             font-size: 12px;
+            transition: 0.2s;
         }
 
         .copy-btn:hover {
@@ -288,6 +338,7 @@
             <h2>⚙️ İlk Kurulum</h2>
             <p>Depolama izni ve paket güncellemesi:</p>
             <div class="code-container">
+                <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <div class="code-text">termux-setup-storage
 pkg update -y && pkg upgrade -y</div>
@@ -301,28 +352,11 @@ pkg update -y && pkg upgrade -y</div>
             <h2>📂 Dosya ve Klasör İşlemleri</h2>
             <p>En çok kullanılan dosya yönetim komutları:</p>
             <div class="code-container">
+                <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <div class="code-text">ls -la        # Gizli dosyalar dahil listele
 cd /klasor    # Dizine gir
-cd ..         # Bir üst dizine çık
-mkdir yeni    # Klasör oluştur
-touch dosya   # Boş dosya oluştur
-rm -rf klasor # Klasörü zorla sil (Dikkat!)
-cp dosya1 dosya2 # Kopyala
-mv dosya1 dosya2 # Taşı veya adını değiştir</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🔍 Arama ve Metin İşleme</h2>
-            <p>Dosya içinde arama ve filtreleme:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">grep "kelime" dosya.txt # Dosyada kelime ara
-find / -name "dosya"     # Sistemde dosya ara
-cat dosya.txt            # Dosya içeriğini oku
-head -n 10 dosya.txt     # İlk 10 satırı oku
-tail -n 10 dosya.txt     # Son 10 satırı oku</div>
+mkdir yeni    # Klasör oluştur</div>
             </div>
         </div>
 
@@ -333,6 +367,7 @@ tail -n 10 dosya.txt     # Son 10 satırı oku</div>
             <h2>🐍 Kurulum ve Çalıştırma</h2>
             <p>Python'u kur ve ilk kodunu çalıştır:</p>
             <div class="code-container">
+                <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <div class="code-text">pkg install python -y
 nano test.py   # Kod yaz
@@ -341,13 +376,12 @@ python test.py # Çalıştır</div>
         </div>
 
         <div class="card">
-            <h2>📦 Sanal Ortam</h2>
-            <p>Projeleri izole etmek için sanal ortam:</p>
+            <h2>🐍 İlk Python Kodun</h2>
+            <p>Ekrana merhaba yazdıran basit bir Python kodu:</p>
             <div class="code-container">
+                <span class="code-lang">PYTHON</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pip install virtualenv
-virtualenv venv
-source venv/bin/activate</div>
+                <div class="code-text">print("Merhaba, Dünya!")</div>
             </div>
         </div>
 
@@ -358,147 +392,10 @@ source venv/bin/activate</div>
             <h2>📡 Nmap (Port Tarama)</h2>
             <p>Ağdaki cihazları ve açık portları tara:</p>
             <div class="code-container">
+                <span class="code-lang">BASH</span>
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <div class="code-text">pkg install nmap -y
-nmap -sV 192.168.1.1  # Hedef IP'yi tara</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🕸️ Hydra (Brute-force)</h2>
-            <p>Zayıf şifreleri test etmek için:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install hydra -y
-hydra -l admin -P sifreler.txt 192.168.1.1 ssh</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🌐 Wireshark (Tshark)</h2>
-            <p>Ağ trafiğini dinle ve analiz et:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install tshark -y
-tshark -i wlan0</div>
-            </div>
-        </div>
-
-        <!-- ŞİFRE VE HASH -->
-        <h3 class="category-title" id="sifre">🔑 Şifre ve Hash Araçları</h3>
-
-        <div class="card">
-            <h2>🔓 John The Ripper</h2>
-            <p>Şifre hash'lerini kırma aracı:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install john -y
-john --wordlist=sifreler.txt hash.txt</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>#️⃣ Hashcat</h2>
-            <p>Dünyanın en hızlı şifre kırıcısı (Root gerekir):</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install hashcat -y
-hashcat -m 0 -a 0 hash.txt wordlist.txt</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🔐 OpenSSL (Hash Alma)</h2>
-            <p>Metinleri MD5 veya SHA256 ile şifrele:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">echo -n "sifre" | md5sum
-echo -n "sifre" | sha256sum</div>
-            </div>
-        </div>
-
-        <!-- TÜNELLER -->
-        <h3 class="category-title" id="tuneller">☁️ Tüneller ve Yayınlama</h3>
-
-        <div class="card">
-            <h2>☁️ Cloudflared</h2>
-            <p>Localhost'u internete aç:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install cloudflared -y
-cloudflared tunnel --url http://localhost:8080</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🔗 SSH Tüneli (Localhost.run)</h2>
-            <p>Hızlıca web sunucunu yayınla:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">ssh -R 80:localhost:8080 nokey@localhost.run</div>
-            </div>
-        </div>
-
-        <!-- KÜTÜPHANELER -->
-        <h3 class="category-title" id="kutuphaneler">📦 Python Kütüphaneleri</h3>
-
-        <div class="card">
-            <h2>🌐 Requests</h2>
-            <p>Web istekleri:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pip install requests</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🕷️ BeautifulSoup4</h2>
-            <p>Web kazıma (Scraping):</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pip install beautifulsoup4</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📊 Pandas</h2>
-            <p>Veri analizi:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pip install pandas</div>
-            </div>
-        </div>
-
-        <!-- MEDYA VE ARAÇLAR -->
-        <h3 class="category-title" id="medya">🎬 Medya ve Dosya Araçları</h3>
-
-        <div class="card">
-            <h2>🎬 FFmpeg</h2>
-            <p>Video ve ses dönüştürme:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install ffmpeg -y
-ffmpeg -i video.mp4 sarki.mp3</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🖼️ ImageMagick</h2>
-            <p>Resim boyutlandırma ve dönüştürme:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install imagemagick -y
-convert resim.jpg resim.png</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📦 P7zip (Sıkıştırma)</h2>
-            <p>ZIP, RAR, 7z dosyalarını aç:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install p7zip -y
-7z x dosya.zip</div>
+nmap -sV 192.168.1.1</div>
             </div>
         </div>
 
@@ -506,13 +403,8 @@ convert resim.jpg resim.png</div>
         <h3 class="category-title" id="hakkimda">👤 Hakkımda</h3>
         <div class="card" style="border-left-color: #ff4500;">
             <h2>Nono</h2>
-            <p>Merhaba! Ben Nono. Mobil cihazlar üzerinden yazılım geliştirmeyi, siber güvenlik araçlarını ve Termux'u keşfetmeyi seviyorum. Bu site, öğrendiğim komutları tek bir yerde toplamak için oluşturuldu.</p>
+            <p>Merhaba! Ben Nono. Mobil cihazlar üzerinden yazılım geliştirmeyi, siber güvenlik araçlarını ve Termux'u keşfetmeyi seviyorum.</p>
             <p>Bana ulaşmak için: <a href="mailto:repovahaga@gmail.com" style="color: var(--primary-color);">repovahaga@gmail.com</a></p>
-            
-            <div class="social-links">
-                <a href="https://github.com/repovahaga-sudo" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="mailto:repovahaga@gmail.com"><i class="fas fa-envelope"></i></a>
-            </div>
         </div>
 
     </div>
