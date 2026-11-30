@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Termux Kütüphanesi | Nono</title>
-    <!-- Font Awesome İkonları -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -15,6 +14,7 @@
             --code-bg: #010409;
             --border-color: #30363d;
             --heading-color: #ffffff;
+            --menu-width: 260px;
         }
 
         body.light-mode {
@@ -34,22 +34,83 @@
             margin: 0;
             padding: 20px;
             line-height: 1.6;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.3s, color 0.3s, margin-left 0.3s;
         }
 
+        /* Sol Menü (Sidebar) */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            left: 0;
+            background-color: var(--surface-color);
+            border-right: 1px solid var(--border-color);
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+        }
+
+        .sidebar a {
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 16px;
+            color: var(--text-color);
+            display: block;
+            transition: 0.2s;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar a:hover {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .sidebar .closebtn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 30px;
+            margin-left: 50px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        /* Açma/Kapama Butonu */
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            background-color: var(--surface-color);
+            color: var(--primary-color);
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .openbtn:hover {
+            border-color: var(--primary-color);
+        }
+
+        /* Üst Başlık */
         header {
             text-align: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
             border-bottom: 1px solid var(--border-color);
             position: relative;
+            margin-top: 50px; /* Menü butonu için boşluk */
         }
 
         h1 {
             color: var(--primary-color);
             text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
             margin-bottom: 5px;
-            transition: color 0.3s;
         }
 
         .theme-btn {
@@ -67,11 +128,6 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: 0.3s;
-        }
-        .theme-btn:hover {
-            transform: scale(1.1);
-            border-color: var(--primary-color);
         }
 
         .search-box {
@@ -85,7 +141,6 @@
             font-size: 16px;
             box-sizing: border-box;
             outline: none;
-            transition: 0.3s;
         }
         .search-box:focus {
             border-color: var(--primary-color);
@@ -99,6 +154,7 @@
             font-size: 18px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 5px;
+            scroll-margin-top: 20px;
         }
 
         .card {
@@ -114,7 +170,6 @@
 
         body.light-mode .card {
             animation: none;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
         .card:hover {
@@ -142,7 +197,6 @@
             color: var(--primary-color);
             font-size: 14px;
             border: 1px solid var(--border-color);
-            transition: 0.3s;
         }
 
         .copy-btn {
@@ -158,14 +212,44 @@
             cursor: pointer;
             font-weight: bold;
             font-size: 12px;
-            transition: 0.2s;
         }
+
         .copy-btn:hover {
             background-color: var(--primary-color);
             color: var(--bg-color);
         }
-        .copy-btn:active {
-            transform: translateY(-50%) scale(0.95);
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary-color);
+            color: #000;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1002;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        .visitor-counter {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            font-size: 14px;
+            opacity: 0.6;
+            border-top: 1px solid var(--border-color);
         }
 
         .social-links {
@@ -183,41 +267,6 @@
             transform: scale(1.2);
         }
 
-        #toast {
-            visibility: hidden;
-            min-width: 250px;
-            background-color: var(--primary-color);
-            color: #000;
-            text-align: center;
-            border-radius: 8px;
-            padding: 16px;
-            position: fixed;
-            z-index: 1000;
-            left: 50%;
-            bottom: 30px;
-            transform: translateX(-50%);
-            font-size: 16px;
-            font-weight: bold;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            opacity: 0;
-            transition: opacity 0.3s, bottom 0.3s;
-        }
-        #toast.show {
-            visibility: visible;
-            opacity: 1;
-            bottom: 50px;
-        }
-
-        .visitor-counter {
-            text-align: center;
-            margin-top: 40px;
-            padding: 15px;
-            font-size: 14px;
-            color: var(--text-color);
-            opacity: 0.6;
-            border-top: 1px solid var(--border-color);
-        }
-
         @keyframes glow {
             0% { box-shadow: 0 0 5px rgba(0, 255, 204, 0.1); }
             100% { box-shadow: 0 0 15px rgba(0, 255, 204, 0.4); }
@@ -226,52 +275,71 @@
 </head>
 <body>
 
+    <!-- SOL MENÜ -->
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
+        <a href="#sistem" onclick="closeNav()">⚙️ Temel Sistem</a>
+        <a href="#python" onclick="closeNav()">🐍 Python Rehberi</a>
+        <a href="#programlama" onclick="closeNav()">💻 Programlama Dilleri</a>
+        <a href="#ag" onclick="closeNav()">🛡️ Ağ ve Sızma Testi</a>
+        <a href="#tuneller" onclick="closeNav()">☁️ Tüneller (Ngrok)</a>
+        <a href="#kutuphaneler" onclick="closeNav()">📦 Python Kütüphaneleri</a>
+        <a href="#araclar" onclick="closeNav()">🛠️ Geliştirici Araçları</a>
+        <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
+    </div>
+
+    <!-- MENÜ BUTONU -->
+    <button class="openbtn" onclick="openNav()"><i class="fas fa-bars"></i></button>
+
     <header>
         <button class="theme-btn" onclick="toggleTheme()" id="themeIcon"><i class="fas fa-moon"></i></button>
         <h1>💻 Termux Kütüphanesi</h1>
         <p>Nono'nun Siber Güvenlik ve Geliştirici Arşivi</p>
     </header>
 
-    <input type="text" id="searchInput" class="search-box" placeholder="Komut veya araç ara (örn: nmap, python, hack)..." onkeyup="filterCards()">
+    <input type="text" id="searchInput" class="search-box" placeholder="Aradığın komutu yaz (örn: nmap, python, tunel)..." onkeyup="filterCards()">
 
     <div id="cardContainer">
         
-        <!-- SİSTEM VE TEMEL KURULUMLAR -->
-        <h3 class="category-title">⚙️ Sistem ve Temel Kurulumlar</h3>
-
-        <div class="card">
-            <h2>🔄 Paket Güncelleme</h2>
-            <p>Termux paket listesini güncelle ve yükselt:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg update -y && pkg upgrade -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📂 Depolama İzni</h2>
-            <p>Dahili hafızaya (DCIM, Download) erişim izni:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">termux-setup-storage</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🧹 Temizlik</h2>
-            <p>Gereksiz önbellek dosyalarını temizle:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg clean</div>
-            </div>
-        </div>
-
-        <!-- PROGRAMLAMA DİLLERİ -->
-        <h3 class="category-title">💻 Programlama Dilleri</h3>
+        <!-- TERMUX KURULUMU -->
+        <h3 class="category-title" id="kurulum">📥 Termux Kurulumu ve Başlangıç</h3>
         
         <div class="card">
-            <h2>🐍 Python 3</h2>
-            <p>Python programlama dili ve paket yöneticisi (pip):</p>
+            <h2>📱 Termux Nereden İndirilir?</h2>
+            <p>Termux'u Google Play'den <b>indirmeyin</b> (eski sürümdür). Resmi ve güncel sürüm için <b>F-Droid</b> sitesini kullanın:</p>
+            <p>🔗 <a href="https://f-droid.org/packages/com.termux/" target="_blank" style="color: var(--primary-color);">F-Droid Termux İndirme Linki</a></p>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ İlk Kurulum Ayarları</h2>
+            <p>Termux'u açtıktan sonra ilk yapmanız gerekenler (Depolama izni ve paket güncellemesi):</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">termux-setup-storage
+pkg update -y && pkg upgrade -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💻 Gerekli Temel Komutlar</h2>
+            <p>Dosya işlemleri için en çok kullanılan Linux komutları:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">ls -la  # Klasördeki dosyaları listeler
+cd klasor_adi  # Klasöre girer
+mkdir yeni_klasor  # Yeni klasör oluşturur
+rm dosya.txt  # Dosya siler
+nano dosya.txt  # Dosya düzenler</div>
+            </div>
+        </div>
+
+        <!-- PYTHON REHBERİ -->
+        <h3 class="category-title" id="python">🐍 Python Kurulum ve Kullanım</h3>
+
+        <div class="card">
+            <h2>🐍 Python'u Kur</h2>
+            <p>Termux üzerinde Python 3'ü kurmak için:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
                 <div class="code-text">pkg install python -y</div>
@@ -279,43 +347,62 @@
         </div>
 
         <div class="card">
-            <h2>🟢 Node.js (LTS)</h2>
-            <p>JavaScript çalışma ortamı ve NPM:</p>
+            <h2>🛠️ Kurulumdan Sonra Ne Yapılır?</h2>
+            <p>Python'u kurduktan sonra kod yazmak ve çalıştırmak için:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install nodejs-lts -y</div>
+                <div class="code-text">nano merhaba.py  # Kod yazmak için dosya açar
+python merhaba.py  # Kodu çalıştırır</div>
             </div>
         </div>
 
         <div class="card">
-            <h2>☕ OpenJDK 17</h2>
-            <p>Java uygulamaları ve Android geliştirme için:</p>
+            <h2>📦 Sanal Ortam (Virtual Environment)</h2>
+            <p>Projeleri birbirinden izole etmek için sanal ortam oluşturma:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install openjdk-17 -y</div>
+                <div class="code-text">pip install virtualenv
+virtualenv venv
+source venv/bin/activate</div>
+            </div>
+        </div>
+
+        <!-- TÜNELLER -->
+        <h3 class="category-title" id="tuneller">☁️ Tüneller ve İnternete Açma</h3>
+
+        <div class="card">
+            <h2>☁️ Cloudflared (Cloudflare Tünel)</h2>
+            <p>Yerel sunucunuzu (örn: localhost:8080) internete açmak için ücretsiz araç:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install cloudflared -y
+cloudflared tunnel --url http://localhost:8080</div>
             </div>
         </div>
 
         <div class="card">
-            <h2>⚙️ C & C++</h2>
-            <p>Clang derleyicisi, Make ve GDB hata ayıklayıcı:</p>
+            <h2>🌍 Ngrok</h2>
+            <p>Yerel sunucunuzu anında dünyaya açın (Ngrok hesabı gerekir):</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install clang make gdb -y</div>
+                <div class="code-text">pkg install wget -y
+wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-arm64.tgz
+tar -xvzf ngrok-v3-stable-linux-arm64.tgz
+./ngrok http 8080</div>
             </div>
         </div>
 
         <div class="card">
-            <h2>💎 Ruby</h2>
-            <p>Ruby programlama dili:</p>
+            <h2>🔗 SSH ile Tünel (Localhost.run)</h2>
+            <p>SSH kullanarak hızlıca bir web sunucusunu internete açma:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install ruby -y</div>
+                <div class="code-text">ssh -R 80:localhost:8080 nokey@localhost.run</div>
             </div>
         </div>
 
         <!-- AĞ VE SIZMA TESTİ -->
-        <h3 class="category-title">🛡️ Ağ ve Sızma Testi</h3>
+        <h3 class="category-title" id="ag">🛡️ Ağ ve Sızma Testi</h3>
 
         <div class="card">
             <h2>📡 Nmap</h2>
@@ -362,26 +449,38 @@
             </div>
         </div>
 
+        <!-- PROGRAMLAMA -->
+        <h3 class="category-title" id="programlama">💻 Programlama Dilleri</h3>
+        
         <div class="card">
-            <h2>🦈 Bettercap</h2>
-            <p>MITM (Ortadaki Adam) ve ağ saldırı çatısı:</p>
+            <h2>🟢 Node.js (LTS)</h2>
+            <p>JavaScript çalışma ortamı ve NPM:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install bettercap -y</div>
+                <div class="code-text">pkg install nodejs-lts -y</div>
             </div>
         </div>
 
         <div class="card">
-            <h2>🕵️ Recon-ng</h2>
-            <p>Web keşif ve istihbarat toplama (OSINT) aracı:</p>
+            <h2>⚙️ C & C++</h2>
+            <p>Clang derleyicisi, Make ve GDB hata ayıklayıcı:</p>
             <div class="code-container">
                 <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install recon-ng -y</div>
+                <div class="code-text">pkg install clang make gdb -y</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>☕ OpenJDK 17</h2>
+            <p>Java uygulamaları ve Android geliştirme için:</p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-text">pkg install openjdk-17 -y</div>
             </div>
         </div>
 
         <!-- PYTHON KÜTÜPHANELERİ -->
-        <h3 class="category-title">🐍 Python Kütüphaneleri</h3>
+        <h3 class="category-title" id="kutuphaneler">📦 Python Kütüphaneleri</h3>
 
         <div class="card">
             <h2>🌐 Requests</h2>
@@ -410,17 +509,8 @@
             </div>
         </div>
 
-        <div class="card">
-            <h2>📊 Pandas</h2>
-            <p>Veri analizi ve manipülasyonu:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pip install pandas</div>
-            </div>
-        </div>
-
-        <!-- ARAÇLAR VE SİSTEM -->
-        <h3 class="category-title">🛠️ Araçlar ve Yardımcı Programlar</h3>
+        <!-- ARAÇLAR -->
+        <h3 class="category-title" id="araclar">🛠️ Geliştirici Araçları</h3>
 
         <div class="card">
             <h2>🐙 Git & GitHub CLI</h2>
@@ -440,44 +530,8 @@
             </div>
         </div>
 
-        <div class="card">
-            <h2>☁️ Cloudflared</h2>
-            <p>Yerel web sunucunu internete açma tüneli:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install cloudflared -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🔐 OpenSSH</h2>
-            <p>Uzak sunuculara güvenli bağlantı:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install openssh -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📦 Nano / Vim</h2>
-            <p>Terminal üzerinde metin ve kod düzenleyici:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install nano vim -y</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📁 Rsync</h2>
-            <p>Dosya ve klasör senkronizasyonu / yedekleme:</p>
-            <div class="code-container">
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <div class="code-text">pkg install rsync -y</div>
-            </div>
-        </div>
-
-        <!-- HAKKIMDA BÖLÜMÜ -->
-        <h3 class="category-title">👤 Hakkımda</h3>
+        <!-- HAKKIMDA -->
+        <h3 class="category-title" id="hakkimda">👤 Hakkımda</h3>
         <div class="card" style="border-left-color: #ff4500; animation: none;">
             <h2>Nono</h2>
             <p>Merhaba! Ben Nono. Mobil cihazlar üzerinden yazılım geliştirmeyi, siber güvenlik araçlarını ve Termux'u keşfetmeyi seviyorum. Bu site, öğrendiğim komutları tek bir yerde toplamak için oluşturuldu.</p>
@@ -498,6 +552,16 @@
     <div id="toast">Kopyalandı!</div>
 
     <script>
+        // Menü Açma / Kapatma
+        function openNav() {
+            document.getElementById("mySidebar").style.width = "260px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidebar").style.width = "0";
+        }
+
+        // Arama Fonksiyonu
         function filterCards() {
             let input = document.getElementById('searchInput').value.toLowerCase();
             let cards = document.getElementsByClassName('card');
@@ -512,6 +576,7 @@
             }
         }
 
+        // Kopyalama ve Toast
         function copyCode(btn) {
             let codeText = btn.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
@@ -519,10 +584,11 @@
                 toast.className = "show";
                 setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2000);
             }).catch(err => {
-                alert("Kopyalama başarısız, kodu manuel seçin.");
+                alert("Kopyalama başarısız.");
             });
         }
 
+        // Tema Değiştirme
         function toggleTheme() {
             document.body.classList.toggle("light-mode");
             let icon = document.getElementById("themeIcon").querySelector("i");
@@ -553,4 +619,4 @@
     </script>
 
 </body>
-                </html>
+</html>
