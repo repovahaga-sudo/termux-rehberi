@@ -142,6 +142,14 @@
             font-family: 'Courier New', Courier, monospace; font-size: 14px; width: 100%; outline: none;
         }
 
+        /* ARAMA KUTUSU GERİ GELDİ */
+        .search-box {
+            width: 100%; padding: 15px; margin-bottom: 15px; background-color: var(--surface-color);
+            border: 2px solid var(--border-color); border-radius: 8px; color: var(--text-color);
+            font-size: 16px; box-sizing: border-box; transition: 0.3s;
+        }
+        .search-box:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 10px var(--glow-color); }
+
         .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
         .filter-btn {
             background-color: var(--surface-color); border: 1px solid var(--border-color);
@@ -283,6 +291,9 @@
         </div>
     </div>
     
+    <!-- ARAMA KUTUSU GERİ GELDİ -->
+    <input type="text" id="searchInput" class="search-box" placeholder="Aradığın komutu yaz (örn: python, web)..." onkeyup="filterCards()">
+
     <button class="random-btn" onclick="randomCommand()"><i class="fas fa-dice"></i> Rastgele Komut Getir</button>
 
     <!-- FİLTRE BUTONLARI -->
@@ -648,7 +659,8 @@ apktool d uygulama.apk</code></pre>
             let buttons = document.querySelectorAll('.filter-btn');
             buttons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            document.getElementById('searchInput').value = '';
+            let searchInp = document.getElementById('searchInput');
+            if(searchInp) searchInp.value = '';
             filterCards();
         }
 
@@ -737,9 +749,7 @@ apktool d uygulama.apk</code></pre>
         setInterval(updateDateTime, 1000);
         updateDateTime();
 
-        // GARANTİLİ ÇALIŞAN RASTGELE KOMUT FONKSİYONU
         function randomCommand() {
-            // Sadece kod içeren ve Hakkımda olmayan kartları seç
             let validCards = Array.from(document.querySelectorAll('.card')).filter(card => {
                 return card.querySelector('.code-container') !== null;
             });
@@ -747,21 +757,18 @@ apktool d uygulama.apk</code></pre>
             if (validCards.length > 0) {
                 let randomCard = validCards[Math.floor(Math.random() * validCards.length)];
                 
-                // Filtreyi sıfırla ki kart görünür olsun
                 currentCategory = 'all';
-                let searchInput = document.getElementById('searchInput');
-                if(searchInput) searchInput.value = '';
+                let searchInp = document.getElementById('searchInput');
+                if(searchInp) searchInp.value = '';
                 
                 let buttons = document.querySelectorAll('.filter-btn');
                 buttons.forEach(b => b.classList.remove('active'));
                 if(buttons.length > 0) buttons[0].classList.add('active');
                 
-                filterCards(); // Kartları yeniden göster
+                filterCards();
 
-                // Karta doğru kaydır
                 randomCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 
-                // Kısa bir parlama efekti ver
                 randomCard.style.boxShadow = "0 0 30px var(--primary-color)";
                 setTimeout(() => { randomCard.style.boxShadow = "0 4px 6px rgba(0,0,0,0.1)"; }, 2000);
             }
