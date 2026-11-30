@@ -48,18 +48,11 @@
             overflow-x: hidden;
         }
 
-        /* YENİ: Açılış Işık Huzmesi */
         .light-beam {
-            position: fixed;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100vw;
-            height: 100vh;
+            position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+            width: 100vw; height: 100vh;
             background: radial-gradient(circle at 50% 0%, var(--glow-color) 0%, transparent 60%);
-            opacity: 0;
-            z-index: -1;
-            animation: beamAnim 2s ease-out forwards;
+            opacity: 0; z-index: -1; animation: beamAnim 2s ease-out forwards;
         }
         @keyframes beamAnim {
             0% { opacity: 0; height: 0; }
@@ -120,18 +113,34 @@
         }
         .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
-        .terminal-box {
+        /* YENİ: Canlı Terminal */
+        .live-terminal {
             background-color: #000; border: 1px solid var(--primary-color); border-radius: 8px;
-            padding: 10px; display: flex; align-items: center; margin-bottom: 15px;
-            box-shadow: 0 0 10px var(--glow-color);
+            margin-bottom: 20px; box-shadow: 0 0 15px var(--glow-color); overflow: hidden;
         }
-        .terminal-box span {
-            color: var(--primary-color); font-family: 'Courier New', Courier, monospace;
-            font-weight: bold; margin-right: 10px;
+        .live-terminal-header {
+            background-color: #1a1a1a; padding: 8px 15px; display: flex; gap: 8px; align-items: center;
+            border-bottom: 1px solid var(--border-color);
         }
-        .terminal-box input {
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background-color: #ff5f56; }
+        .dot.yellow { background-color: #ffbd2e; }
+        .dot.green { background-color: #27c93f; }
+        .live-terminal-header span { color: #888; font-size: 12px; margin-left: 10px; font-family: monospace; }
+        
+        .live-terminal-body {
+            padding: 15px; height: 150px; overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace; font-size: 14px; color: var(--primary-color);
+        }
+        .live-terminal-body div { margin-bottom: 5px; }
+        .live-terminal-input-container {
+            display: flex; padding: 10px 15px; border-top: 1px solid var(--border-color);
+            background-color: #0a0a0a;
+        }
+        .live-terminal-input-container span { color: var(--primary-color); font-weight: bold; margin-right: 10px; font-family: monospace;}
+        .live-terminal-input {
             background: transparent; border: none; color: var(--primary-color);
-            font-family: 'Courier New', Courier, monospace; font-size: 16px; width: 100%; outline: none;
+            font-family: 'Courier New', Courier, monospace; font-size: 14px; width: 100%; outline: none;
         }
 
         .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
@@ -177,7 +186,7 @@
 
         .code-container {
             position: relative; background-color: var(--code-bg); padding: 35px 15px 15px 45px;
-            padding-right: 90px; border-radius: 6px; overflow-x: auto; margin-top: 10px;
+            padding-right: 120px; border-radius: 6px; overflow-x: auto; margin-top: 10px;
             border: 1px solid var(--border-color);
         }
         .code-lang {
@@ -193,13 +202,16 @@
         .code-container code { font-family: 'Courier New', Courier, monospace; font-size: 14px; }
         .hljs { background: transparent !important; padding: 0 !important; }
 
-        .copy-btn {
-            position: absolute; top: 8px; right: 8px; background-color: transparent; color: var(--primary-color);
-            border: 1px solid var(--primary-color); padding: 4px 10px; border-radius: 4px;
-            cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s; z-index: 10;
+        .code-actions {
+            position: absolute; top: 8px; right: 8px; display: flex; gap: 5px; z-index: 10;
         }
-        .copy-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
-        .copy-btn.copied { background-color: #238636 !important; color: white !important; border-color: #238636 !important; }
+        .action-btn {
+            background-color: transparent; color: var(--primary-color);
+            border: 1px solid var(--primary-color); padding: 4px 8px; border-radius: 4px;
+            cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.2s;
+        }
+        .action-btn:hover { background-color: var(--primary-color); color: var(--bg-color); }
+        .action-btn.copied { background-color: #238636 !important; color: white !important; border-color: #238636 !important; }
 
         #scrollTopBtn {
             display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99;
@@ -209,34 +221,15 @@
         }
         #scrollTopBtn:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--glow-color); }
 
-        /* YENİ: Gelişmiş Toast Bildirimi (Sağ Üstten Kayan) */
         #toast {
-            visibility: hidden;
-            min-width: 250px;
-            background-color: var(--surface-color);
-            color: var(--primary-color);
-            border-left: 4px solid var(--primary-color);
-            border-radius: 8px;
-            padding: 16px;
-            position: fixed;
-            z-index: 1002;
-            right: 20px;
-            top: 20px;
-            font-size: 16px;
-            font-weight: bold;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 10px var(--glow-color);
-            opacity: 0;
-            transform: translateX(150%);
-            transition: opacity 0.3s, transform 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            visibility: hidden; min-width: 250px; background-color: var(--surface-color); color: var(--primary-color);
+            border-left: 4px solid var(--primary-color); border-radius: 8px; padding: 16px;
+            position: fixed; z-index: 1002; right: 20px; top: 20px; font-size: 16px; font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 10px var(--glow-color); opacity: 0;
+            transform: translateX(150%); transition: opacity 0.3s, transform 0.3s;
+            display: flex; align-items: center; gap: 10px;
         }
-        #toast.show {
-            visibility: visible;
-            opacity: 1;
-            transform: translateX(0);
-        }
+        #toast.show { visibility: visible; opacity: 1; transform: translateX(0); }
 
         .visitor-counter { text-align: center; margin-top: 40px; padding: 15px; font-size: 14px; opacity: 0.6; border-top: 1px solid var(--border-color); }
         .social-links { display: flex; gap: 15px; margin-top: 15px; font-size: 24px; }
@@ -246,11 +239,10 @@
 </head>
 <body>
 
-    <!-- Açılış Işık Huzmesi -->
     <div class="light-beam"></div>
-
     <div id="progress-bar"></div>
 
+    <!-- SOL MENÜ -->
     <div id="mySidebar" class="sidebar">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
         <a href="#kurulum" onclick="closeNav()">📥 Termux Kurulumu</a>
@@ -263,6 +255,8 @@
         <a href="#kutuphaneler" onclick="closeNav()">📦 Python Kütüphaneleri</a>
         <a href="#medya" onclick="closeNav()">🎬 Medya ve Dosya Araçları</a>
         <a href="#web" onclick="closeNav()">🌍 Web Geliştirme</a>
+        <!-- YENİ KATEGORİLER -->
+        <a href="#java" onclick="closeNav()">☕ Java & Android</a>
         <a href="#hakkimda" onclick="closeNav()">👤 Hakkımda</a>
     </div>
 
@@ -275,20 +269,34 @@
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
 
-    <div class="terminal-box">
-        <span>root@nono:~#</span>
-        <input type="text" id="searchInput" placeholder="Komut ara..." onkeyup="filterCards()">
+    <!-- YENİ: Canlı Çalışan Terminal -->
+    <div class="live-terminal">
+        <div class="live-terminal-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <span>nono@termux: ~</span>
+        </div>
+        <div class="live-terminal-body" id="terminal-output">
+            <div>Termux Kütüphanesi'ne Hoş Geldiniz!</div>
+            <div>Komutları görmek için 'help' yazın.</div>
+        </div>
+        <div class="live-terminal-input-container">
+            <span>$</span>
+            <input type="text" class="live-terminal-input" id="terminal-input" placeholder="Bir komut yazın..." onkeydown="handleTerminal(event)">
+        </div>
     </div>
     
     <button class="random-btn" onclick="randomCommand()"><i class="fas fa-dice"></i> Rastgele Komut Getir</button>
 
-    <!-- YENİ: İkonlu Filtre Butonları -->
+    <!-- FİLTRE BUTONLARI -->
     <div class="filter-buttons" id="filterContainer">
         <button class="filter-btn active" onclick="filterByCategory('all', this)"><i class="fas fa-list"></i> Tümü</button>
         <button class="filter-btn" onclick="filterByCategory('kurulum', this)"><i class="fas fa-download"></i> Kurulum</button>
         <button class="filter-btn" onclick="filterByCategory('python', this)"><i class="fab fa-python"></i> Python</button>
-        <button class="filter-btn" onclick="filterByCategory('ag', this)"><i class="fas fa-shield-alt"></i> Sızma Testi</button>
+        <button class="filter-btn" onclick="filterByCategory('ag', this)"><i class="fas fa-shield-alt"></i> Sızma</button>
         <button class="filter-btn" onclick="filterByCategory('web', this)"><i class="fas fa-globe"></i> Web</button>
+        <button class="filter-btn" onclick="filterByCategory('java', this)"><i class="fab fa-java"></i> Java</button>
     </div>
 
     <div id="cardContainer">
@@ -306,7 +314,10 @@
             <p>Depolama izni ve paket güncellemesi:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">termux-setup-storage
 pkg update -y && pkg upgrade -y</code></pre>
             </div>
@@ -319,7 +330,10 @@ pkg update -y && pkg upgrade -y</code></pre>
             <p>Klasör ve dosya yönetimi:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">ls -la        # Listele
 cd /klasor    # Dizine gir
 mkdir yeni    # Klasör oluştur
@@ -332,7 +346,10 @@ rm -rf klasor # Sil</code></pre>
             <p>Kurulu paketleri listele ve kaldır:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg list-installed
 pkg uninstall paket_adi</code></pre>
             </div>
@@ -345,7 +362,10 @@ pkg uninstall paket_adi</code></pre>
             <p>Python'u kur ve ilk kodunu çalıştır:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install python -y
 nano test.py   # Kod yaz
 python test.py # Çalıştır</code></pre>
@@ -357,7 +377,10 @@ python test.py # Çalıştır</code></pre>
             <p>Projeleri izole etmek için sanal ortam:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">python -m venv venv
 source venv/bin/activate</code></pre>
             </div>
@@ -370,18 +393,11 @@ source venv/bin/activate</code></pre>
             <p>JavaScript çalışma ortamı:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install nodejs-lts -y</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="programlama">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>☕ OpenJDK 17</h2>
-            <p>Java uygulamaları için:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install openjdk-17 -y</code></pre>
             </div>
         </div>
         <div class="card" data-category="programlama">
@@ -390,7 +406,10 @@ source venv/bin/activate</code></pre>
             <p>Clang derleyicisi ve kütüphaneleri:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install clang -y
 clang kod.c -o program</code></pre>
             </div>
@@ -403,7 +422,10 @@ clang kod.c -o program</code></pre>
             <p>Ağdaki cihazları ve açık portları tara:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install nmap -y
 nmap -sV 192.168.1.1</code></pre>
             </div>
@@ -414,20 +436,12 @@ nmap -sV 192.168.1.1</code></pre>
             <p>Zayıf şifreleri test etmek için:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install hydra -y
 hydra -l admin -P sifreler.txt 192.168.1.1 ssh</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="ag">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>📶 Wi-Fi Ağları</h2>
-            <p>Çevredeki Wi-Fi ağlarını listele (Root):</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install iw -y
-iw dev wlan0 scan</code></pre>
             </div>
         </div>
 
@@ -438,20 +452,12 @@ iw dev wlan0 scan</code></pre>
             <p>Şifre hash'lerini kırma aracı:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install john -y
 john --wordlist=sifreler.txt hash.txt</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="sifre">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>#️⃣ Hash Alma (MD5/SHA)</h2>
-            <p>Metinlerin hash değerini al:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">echo -n "sifre" | md5sum
-echo -n "sifre" | sha256sum</code></pre>
             </div>
         </div>
 
@@ -462,7 +468,10 @@ echo -n "sifre" | sha256sum</code></pre>
             <p>Localhost'u internete aç:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install cloudflared -y
 cloudflared tunnel --url http://localhost:8080</code></pre>
             </div>
@@ -475,28 +484,11 @@ cloudflared tunnel --url http://localhost:8080</code></pre>
             <p>Web istekleri:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pip install requests</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="kutuphaneler">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>📊 Pandas</h2>
-            <p>Veri analizi:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pip install pandas</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="kutuphaneler">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>🤖 Selenium</h2>
-            <p>Tarayıcı otomasyonu:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pip install selenium</code></pre>
             </div>
         </div>
 
@@ -507,20 +499,12 @@ cloudflared tunnel --url http://localhost:8080</code></pre>
             <p>Video ve ses dönüştürme:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">pkg install ffmpeg -y
 ffmpeg -i video.mp4 sarki.mp3</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="medya">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>🖼️ ImageMagick</h2>
-            <p>Resim formatı dönüştürme:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install imagemagick -y
-convert resim.jpg resim.png</code></pre>
             </div>
         </div>
 
@@ -531,19 +515,11 @@ convert resim.jpg resim.png</code></pre>
             <p>Bulunduğun klasörde hızlıca bir web sunucusu başlat:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">python -m http.server 8080</code></pre>
-            </div>
-        </div>
-        <div class="card" data-category="web">
-            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>🌐 Curl ile Web İsteği</h2>
-            <p>Terminalden bir siteye istek at ve yanıtı gör:</p>
-            <div class="code-container">
-                <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">pkg install curl -y
-curl -I https://google.com</code></pre>
             </div>
         </div>
         <div class="card" data-category="web">
@@ -552,21 +528,58 @@ curl -I https://google.com</code></pre>
             <p>Modern bir frontend projesi oluşturmak için:</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
                 <pre><code class="language-bash">npx create-react-app benim-sitem
 cd benim-sitem
 npm start</code></pre>
             </div>
         </div>
-        <div class="card" data-category="web">
+
+        <!-- YENİ KATEGORİ: JAVA & ANDROID -->
+        <h3 class="category-title" id="java">☕ Java & Android</h3>
+        <div class="card" data-category="java">
             <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
-            <h2>🛠️ Live Server</h2>
-            <p>HTML/CSS kodlarını yazarken tarayıcıyı otomatik yenile:</p>
+            <h2>☕ Java Kurulumu</h2>
+            <p>Android uygulamaları geliştirmek için Java (OpenJDK):</p>
             <div class="code-container">
                 <span class="code-lang">BASH</span>
-                <button class="copy-btn" onclick="copyCode(this)">Kopyala</button>
-                <pre><code class="language-bash">npm install -g live-server
-live-server</code></pre>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
+                <pre><code class="language-bash">pkg install openjdk-17 -y
+java -version</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="java">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>📱 ADB ve Fastboot</h2>
+            <p>Android cihazlara bilgisayarsız bağlanmak için:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
+                <pre><code class="language-bash">pkg install android-tools -y
+adb devices</code></pre>
+            </div>
+        </div>
+        <div class="card" data-category="java">
+            <button class="fav-btn" onclick="toggleFavorite(this)"><i class="fas fa-star"></i></button>
+            <h2>📦 APKTool (APK Düzenleme)</h2>
+            <p>APK dosyalarını parçalama ve paketleme:</p>
+            <div class="code-container">
+                <span class="code-lang">BASH</span>
+                <div class="code-actions">
+                    <button class="action-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                    <button class="action-btn" onclick="downloadCode(this)"><i class="fas fa-download"></i></button>
+                </div>
+                <pre><code class="language-bash">pkg install apktool -y
+apktool d uygulama.apk</code></pre>
             </div>
         </div>
 
@@ -589,7 +602,6 @@ live-server</code></pre>
 
     <button onclick="scrollToTop()" id="scrollTopBtn" title="Yukarı Çık"><i class="fas fa-arrow-up"></i></button>
     
-    <!-- Yeni Toast Bildirimi -->
     <div id="toast"><i class="fas fa-check-circle"></i> <span id="toast-text">Kopyalandı!</span></div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
@@ -609,6 +621,46 @@ live-server</code></pre>
                 setTimeout(() => { trail.remove(); }, 500);
             }, 50);
         });
+
+        // YENİ: Canlı Terminal Mantığı
+        function handleTerminal(event) {
+            if (event.key === 'Enter') {
+                let input = event.target.value.trim();
+                let output = document.getElementById('terminal-output');
+                
+                if (input === '') return;
+                
+                // Kullanıcının yazdığını göster
+                let userDiv = document.createElement('div');
+                userDiv.innerHTML = `<span style="color: #fff;">$</span> ${input}`;
+                output.appendChild(userDiv);
+
+                // Cevap üret
+                let resDiv = document.createElement('div');
+                if (input === 'help') {
+                    resDiv.innerHTML = "Komutlar: help, clear, date, whoami, hack, sudo";
+                } else if (input === 'clear') {
+                    output.innerHTML = "";
+                    event.target.value = "";
+                    return;
+                } else if (input === 'date') {
+                    resDiv.innerText = new Date().toString();
+                } else if (input === 'whoami') {
+                    resDiv.innerText = "nono";
+                } else if (input === 'hack') {
+                    resDiv.innerText = "Sistem hackleniyor... Şaka şaka! :)";
+                } else if (input === 'sudo') {
+                    resDiv.innerText = "Bu terminalde root yetkisi sende zaten Nono!";
+                } else {
+                    resDiv.innerText = `komut bulunamadı: ${input}. 'help' yazın.`;
+                    resDiv.style.color = "#ff5f56";
+                }
+                
+                output.appendChild(resDiv);
+                output.scrollTop = output.scrollHeight;
+                event.target.value = "";
+            }
+        }
 
         function openNav() { document.getElementById("mySidebar").style.width = "260px"; }
         function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
@@ -646,12 +698,10 @@ live-server</code></pre>
             
             if(isFavorite) {
                 toast.style.borderLeftColor = "var(--favorite-color)";
-                toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.5), 0 0 10px var(--favorite-color)";
                 toast.querySelector('i').className = "fas fa-star";
                 toast.querySelector('i').style.color = "var(--favorite-color)";
             } else {
                 toast.style.borderLeftColor = "var(--primary-color)";
-                toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.5), 0 0 10px var(--glow-color)";
                 toast.querySelector('i').className = "fas fa-check-circle";
                 toast.querySelector('i').style.color = "var(--primary-color)";
             }
@@ -661,17 +711,33 @@ live-server</code></pre>
         }
 
         function copyCode(btn) {
-            let codeText = btn.nextElementSibling.innerText;
+            // Butonun kardeşi olan pre elementini bul
+            let codeText = btn.parentElement.nextElementSibling.innerText;
             navigator.clipboard.writeText(codeText).then(() => {
                 showToast("Kopyalandı!");
-                btn.classList.add("copied");
-                let originalText = btn.innerText;
-                btn.innerText = "Kopyalandı!";
+                let originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                btn.style.color = "#fff";
+                btn.style.backgroundColor = "#238636";
                 setTimeout(() => {
-                    btn.classList.remove("copied");
-                    btn.innerText = originalText;
+                    btn.innerHTML = originalHtml;
+                    btn.style.color = "var(--primary-color)";
+                    btn.style.backgroundColor = "transparent";
                 }, 2000);
             });
+        }
+
+        // YENİ: Kodu İndirme
+        function downloadCode(btn) {
+            let codeText = btn.parentElement.nextElementSibling.innerText;
+            let blob = new Blob([codeText], { type: 'text/plain' });
+            let url = window.URL.createObjectURL(blob);
+            let a = document.createElement('a');
+            a.href = url;
+            a.download = 'termux_kodu.txt';
+            a.click();
+            window.URL.revokeObjectURL(url);
+            showToast("İndiriliyor...");
         }
 
         function toggleTheme() {
@@ -767,4 +833,4 @@ live-server</code></pre>
         };
     </script>
 </body>
-            </html>
+                                                </html>
