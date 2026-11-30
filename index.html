@@ -113,7 +113,6 @@
         }
         .theme-btn:hover { transform: rotate(15deg) scale(1.1); }
 
-        /* YAPAY ZEKA ASİSTANI */
         .ai-section {
             margin-bottom: 30px; background-color: var(--surface-color); border-radius: 8px;
             padding: 20px; border: 1px solid var(--primary-color); box-shadow: 0 0 15px var(--glow-color);
@@ -146,7 +145,7 @@
             padding: 12px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.2s;
         }
         .ai-send-btn:hover { opacity: 0.8; transform: scale(1.05); }
-        .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .ai-send-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; background-color: #ff5f56; color: white;}
 
         .live-terminal {
             background-color: #000; border: 1px solid var(--primary-color); border-radius: 8px;
@@ -335,7 +334,6 @@
         <p>Nono'nun Geliştirici ve Güvenlik Arşivi</p>
     </header>
 
-    <!-- YENİ: YAPAY ZEKA ASİSTANI -->
     <h3 class="category-title" id="yapayzeka">🤖 Yapay Zeka Asistanı</h3>
     <div class="ai-section">
         <h3><i class="fas fa-robot"></i> Nova AI</h3>
@@ -684,14 +682,18 @@ apktool d uygulama.apk</code></pre>
             }, 50);
         });
 
-        // --- YAPAY ZEKA MANTIĞI ---
+        // --- GELİŞMİŞ YAPAY ZEKA MANTIĞI ---
+        let isAiBusy = false;
+
         function handleAiKey(event) {
-            if (event.key === 'Enter') {
+            if (event.key === 'Enter' && !isAiBusy) {
                 sendAiMessage();
             }
         }
 
         async function sendAiMessage() {
+            if (isAiBusy) return;
+
             let input = document.getElementById('aiInput');
             let message = input.value.trim();
             if (message === '') return;
@@ -699,34 +701,51 @@ apktool d uygulama.apk</code></pre>
             let chatBox = document.getElementById('aiChatBox');
             let sendBtn = document.getElementById('aiSendBtn');
 
-            // Kullanıcı mesajını ekrana yaz
             chatBox.innerHTML += `<div class="ai-message user">${message}</div>`;
             input.value = '';
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // Bekleme animasyonu
             let loadingId = 'loading-' + Date.now();
             chatBox.innerHTML += `<div class="ai-message bot" id="${loadingId}"><i class="fas fa-spinner fa-spin"></i> Düşünüyor...</div>`;
             chatBox.scrollTop = chatBox.scrollHeight;
             
             sendBtn.disabled = true;
+            isAiBusy = true;
 
             try {
-                // Pollinations AI Ücretsiz API
-                let response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(message)}?system=Senin%20ad%C4%B1n%20Nova.%20Termux,%20kodlama%20ve%20siber%20g%C3%BCvenlik%20konusunda%20uzman%20bir%20yapay%20zekas%C4%B1n.%20K%C4%B1sa,%20net%20ve%20T%C3%BCrk%C3%A7e%20cevaplar%20ver.`);
+                // Türkçe ve Detaylı Cevap İçin Sistem Promptu Güncellendi
+                let systemPrompt = "Senin adın Nova. Termux, kodlama ve siber güvenlik konusunda uzman, Türkçe konuşan bir yapay zekasın. Sorulara her zaman Türkçe, detaylı, açıklayıcı ve doğru cevaplar ver. Kısa kesme, konuyu tam anlat.";
+                let response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(message)}?system=${encodeURIComponent(systemPrompt)}`);
                 let data = await response.text();
                 
-                // Yükleniyor yazısını sil
                 document.getElementById(loadingId).remove();
                 
-                // Cevabı ekrana yaz
-                chatBox.innerHTML += `<div class="ai-message bot">${data}</div>`;
+                // API Bazen İngilizce Limit Hatası Döner, Bunu Türkçeye Çeviriyoruz
+                if(data.includes("Free limit reached") || data.includes("Please wait")) {
+                    chatBox.innerHTML += `<div class="ai-message bot" style="border-left: 3px solid #ffbd2e; color: #ffbd2e;">Nova: "Sunucularım şu an çok yorgun. API sınırına takıldık. Lütfen 45 saniye kadar bekleyip tekrar sor."</div>`;
+                } else {
+                    chatBox.innerHTML += `<div class="ai-message bot">${data}</div>`;
+                }
                 chatBox.scrollTop = chatBox.scrollHeight;
             } catch (error) {
                 document.getElementById(loadingId).remove();
                 chatBox.innerHTML += `<div class="ai-message bot" style="color: #ff5f56;">Bağlantı hatası! İnternetini kontrol et.</div>`;
             } finally {
-                sendBtn.disabled = false;
+                // 45 Saniyelik Limit Geri Sayımı
+                let cooldown = 45;
+                sendBtn.innerHTML = `<i class="fas fa-clock"></i> ${cooldown}s`;
+                
+                let timer = setInterval(() => {
+                    cooldown--;
+                    if (cooldown <= 0) {
+                        clearInterval(timer);
+                        sendBtn.disabled = false;
+                        sendBtn.innerHTML = `<i class="fas fa-paper-plane"></i>`;
+                        isAiBusy = false;
+                    } else {
+                        sendBtn.innerHTML = `<i class="fas fa-clock"></i> ${cooldown}s`;
+                    }
+                }, 1000);
             }
         }
 
@@ -996,4 +1015,4 @@ apktool d uygulama.apk</code></pre>
         };
     </script>
 </body>
-</html>
+                         </html>
