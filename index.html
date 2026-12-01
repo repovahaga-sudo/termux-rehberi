@@ -125,6 +125,7 @@
         }
         .ai-message {
             max-width: 80%; padding: 10px 15px; border-radius: 8px; font-size: 14px; line-height: 1.4;
+            word-wrap: break-word;
         }
         .ai-message.user {
             align-self: flex-end; background-color: var(--primary-color); color: var(--bg-color);
@@ -145,7 +146,7 @@
             padding: 12px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.2s;
         }
         .ai-send-btn:hover { opacity: 0.8; transform: scale(1.05); }
-        .ai-send-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; background-color: #ff5f56; color: white;}
+        .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none;}
 
         .live-terminal {
             background-color: #000; border: 1px solid var(--primary-color); border-radius: 8px;
@@ -336,8 +337,8 @@
 
     <h3 class="category-title" id="yapayzeka">🤖 Yapay Zeka Asistanı</h3>
     <div class="ai-section">
-        <h3><i class="fas fa-robot"></i> Nova AI</h3>
-        <p style="font-size: 13px; opacity: 0.8; margin-top: -10px; margin-bottom: 15px;">Termux, kodlama veya siber güvenlik hakkında merak ettiklerini sor!</p>
+        <h3><i class="fas fa-robot"></i> Nova AI (Sınırsız)</h3>
+        <p style="font-size: 13px; opacity: 0.8; margin-top: -10px; margin-bottom: 15px;">Termux, kodlama veya siber güvenlik hakkında merak ettiklerini sor! (Sohbet hafızalıdır)</p>
         
         <div class="ai-chat-box" id="aiChatBox">
             <div class="ai-message bot">Merhaba! Ben Nova. Sana nasıl yardımcı olabilirim?</div>
@@ -682,18 +683,18 @@ apktool d uygulama.apk</code></pre>
             }, 50);
         });
 
-        // --- GELİŞMİŞ YAPAY ZEKA MANTIĞI ---
-        let isAiBusy = false;
+        // --- SINIRSIZ VE HAFIZALI YAPAY ZEKA MANTIĞI ---
+        let chatHistory = [
+            { role: "system", content: "Senin adın Nova. Termux, kodlama ve siber güvenlik konusunda uzman, Türkçe konuşan bir yapay zekasın. Sorulara her zaman Türkçe, detaylı, açıklayıcı ve doğru cevaplar ver. Kısa kesme, konuyu tam anlat. Kullanıcı 'evet sonra ne yapacağım' gibi bir şey derse, bir önceki mesajında ne anlattığını hatırla ve ona göre cevap ver." }
+        ];
 
         function handleAiKey(event) {
-            if (event.key === 'Enter' && !isAiBusy) {
+            if (event.key === 'Enter') {
                 sendAiMessage();
             }
         }
 
         async function sendAiMessage() {
-            if (isAiBusy) return;
-
             let input = document.getElementById('aiInput');
             let message = input.value.trim();
             if (message === '') return;
@@ -706,46 +707,41 @@ apktool d uygulama.apk</code></pre>
             chatBox.scrollTop = chatBox.scrollHeight;
 
             let loadingId = 'loading-' + Date.now();
-            chatBox.innerHTML += `<div class="ai-message bot" id="${loadingId}"><i class="fas fa-spinner fa-spin"></i> Düşünüyor...</div>`;
+            chatBox.innerHTML += `<div class="ai-message bot" id="${loadingId}"><i class="fas fa-spinner fa-spin"></i> Yazıyor...</div>`;
             chatBox.scrollTop = chatBox.scrollHeight;
             
             sendBtn.disabled = true;
-            isAiBusy = true;
+
+            // Kullanıcının mesajını hafızaya ekle
+            chatHistory.push({ role: "user", content: message });
 
             try {
-                // Türkçe ve Detaylı Cevap İçin Sistem Promptu Güncellendi
-                let systemPrompt = "Senin adın Nova. Termux, kodlama ve siber güvenlik konusunda uzman, Türkçe konuşan bir yapay zekasın. Sorulara her zaman Türkçe, detaylı, açıklayıcı ve doğru cevaplar ver. Kısa kesme, konuyu tam anlat.";
-                let response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(message)}?system=${encodeURIComponent(systemPrompt)}`);
-                let data = await response.text();
+                // Hack Club AI API (Sınırsız, hafızalı, API Key gerektirmez)
+                let response = await fetch("https://ai.hackclub.com/chat/completions", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        messages: chatHistory
+                    })
+                });
                 
+                let data = await response.json();
+                let botReply = data.choices[0].message.content;
+                
+                // Botun cevabını hafızaya ekle
+                chatHistory.push({ role: "assistant", content: botReply });
+                
+                // Arayüzde göster
                 document.getElementById(loadingId).remove();
-                
-                // API Bazen İngilizce Limit Hatası Döner, Bunu Türkçeye Çeviriyoruz
-                if(data.includes("Free limit reached") || data.includes("Please wait")) {
-                    chatBox.innerHTML += `<div class="ai-message bot" style="border-left: 3px solid #ffbd2e; color: #ffbd2e;">Nova: "Sunucularım şu an çok yorgun. API sınırına takıldık. Lütfen 45 saniye kadar bekleyip tekrar sor."</div>`;
-                } else {
-                    chatBox.innerHTML += `<div class="ai-message bot">${data}</div>`;
-                }
+                chatBox.innerHTML += `<div class="ai-message bot">${botReply}</div>`;
                 chatBox.scrollTop = chatBox.scrollHeight;
             } catch (error) {
                 document.getElementById(loadingId).remove();
-                chatBox.innerHTML += `<div class="ai-message bot" style="color: #ff5f56;">Bağlantı hatası! İnternetini kontrol et.</div>`;
+                chatBox.innerHTML += `<div class="ai-message bot" style="color: #ff5f56;">Bağlantı hatası! Lütfen tekrar dene.</div>`;
+                // Hata olursa son kullanıcı mesajını hafızadan çıkar (tekrar denemek için)
+                chatHistory.pop();
             } finally {
-                // 45 Saniyelik Limit Geri Sayımı
-                let cooldown = 45;
-                sendBtn.innerHTML = `<i class="fas fa-clock"></i> ${cooldown}s`;
-                
-                let timer = setInterval(() => {
-                    cooldown--;
-                    if (cooldown <= 0) {
-                        clearInterval(timer);
-                        sendBtn.disabled = false;
-                        sendBtn.innerHTML = `<i class="fas fa-paper-plane"></i>`;
-                        isAiBusy = false;
-                    } else {
-                        sendBtn.innerHTML = `<i class="fas fa-clock"></i> ${cooldown}s`;
-                    }
-                }, 1000);
+                sendBtn.disabled = false;
             }
         }
 
@@ -1015,4 +1011,4 @@ apktool d uygulama.apk</code></pre>
         };
     </script>
 </body>
-                         </html>
+</html>
